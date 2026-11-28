@@ -1,15 +1,20 @@
+import datetime
 import os
 
 import cv2
 import numpy as np
 import torch
+import ultralytics
 from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 from ultralytics import YOLO
 
 from detector import MODEL_NAME, detect
 
 SIZE = 640
-CAND_THRESHOLD = 0.25   # a candidate box "detects" a class above this score
+CAND_THRESHOLD = 0.25       # a candidate box "detects" a class above this score
+SUCCESS_THRESHOLD = 0.5     # target must be the top detection with confidence >= this
+DIFF_AMPLIFICATION = 20     # difference map is multiplied by this, for viewing only
+METHODS = ("pgd", "fgsm")
 
 _net = None
 _names = None
@@ -45,8 +50,14 @@ def _to_uint8_bgr(x):
     return cv2.cvtColor(a, cv2.COLOR_RGB2BGR)
 
 
-def pgd_targeted(image_path, target_label, eps=4, steps=50, seed=0):
-    """Targeted L-infinity PGD. eps is in /255 units. Returns images and metrics."""
+def targeted_attack(image_path, target_label, eps=4, steps=50, seed=0, method="pgd"):
+    """Targeted L-infinity attack. eps is in /255 units.
+
+    method "pgd":  `steps` small steps of size eps/8, projected back into the eps bound.
+    method "fgsm": one step of size eps (the one-step special case).
+    """
+    if method not in METHODS:
+        raise ValueError(f"method must be one of {METHODS}")
     net, names = _get_net()
     target = class_id(target_label)
 
@@ -57,7 +68,10 @@ def pgd_targeted(image_path, target_label, eps=4, steps=50, seed=0):
     x0 = torch.from_numpy(rgb).permute(2, 0, 1).float().unsqueeze(0) / 255.0
 
     eps_f = eps / 255
-    alpha = eps_f / 8
+    if method == "fgsm":
+        steps, alpha = 1, eps_f
+    else:
+        alpha = eps_f / 8
     torch.manual_seed(seed)
 
     # which class does the model see, and which candidate boxes carry it?
@@ -89,7 +103,7 @@ def pgd_targeted(image_path, target_label, eps=4, steps=50, seed=0):
         "difference": diff,
         "original_label": names[orig],
         "target_label": target_label,
-        "eps": eps, "steps": steps, "seed": seed,
+        "method": method, "eps": eps, "steps": steps, "seed": seed,
         "candidates_attacked": int(len(idx)),
         "linf": int(diff.max()),
         "psnr": float(peak_signal_noise_ratio(clean_u8, adv_u8, data_range=255)),
@@ -97,23 +111,20 @@ def pgd_targeted(image_path, target_label, eps=4, steps=50, seed=0):
     }
 
 
-
-SUCCESS_THRESHOLD = 0.5     # target must be the top detection with confidence >= this
-DIFF_AMPLIFICATION = 20     # difference map is multiplied by this, for viewing only
-
-
 def run_attack(image_path, target_label, out_dir, eps=4, steps=50, seed=0,
-               threshold=SUCCESS_THRESHOLD):
+               threshold=SUCCESS_THRESHOLD, method="pgd"):
     """Run the attack, save the three images, verify with the real detector."""
-    r = pgd_targeted(image_path, target_label, eps=eps, steps=steps, seed=seed)
+    r = targeted_attack(image_path, target_label, eps=eps, steps=steps, seed=seed,
+                        method=method)
 
     os.makedirs(out_dir, exist_ok=True)
     stem = os.path.splitext(os.path.basename(image_path))[0]
     tag = target_label.replace(" ", "_")
     paths = {
         "clean": os.path.join(out_dir, f"{stem}_clean640.png"),
-        "poisoned": os.path.join(out_dir, f"{stem}_poisoned_{tag}_eps{eps}.png"),
-        "difference": os.path.join(out_dir, f"{stem}_diff_eps{eps}_x{DIFF_AMPLIFICATION}.png"),
+        "poisoned": os.path.join(out_dir, f"{stem}_poisoned_{method}_{tag}_eps{eps}.png"),
+        "difference": os.path.join(
+            out_dir, f"{stem}_diff_{method}_eps{eps}_x{DIFF_AMPLIFICATION}.png"),
     }
     cv2.imwrite(paths["clean"], r["clean"])
     cv2.imwrite(paths["poisoned"], r["poisoned"])
@@ -127,14 +138,16 @@ def run_attack(image_path, target_label, out_dir, eps=4, steps=50, seed=0,
                           and top["confidence"] >= threshold)
 
     return {
-        "attack": "pgd_targeted",
+        "attack": f"{method}_targeted",
         "original_label": r["original_label"],
         "target_label": target_label,
-        "eps": eps, "steps": steps, "seed": seed,
+        "method": method, "eps": eps, "steps": r["steps"], "seed": seed,
         "candidates_attacked": r["candidates_attacked"],
         "success_threshold": threshold,
         "attack_success": attack_success,
         "detections_after": detections,
         "linf": r["linf"], "psnr": round(r["psnr"], 3), "ssim": round(r["ssim"], 4),
         "images": paths,
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "versions": {"torch": torch.__version__, "ultralytics": ultralytics.__version__},
     }

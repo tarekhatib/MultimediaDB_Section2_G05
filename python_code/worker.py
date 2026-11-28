@@ -24,7 +24,8 @@ def run_attack_command(args):
     from attack import run_attack      # imported here so `detect` stays fast
     with contextlib.redirect_stdout(sys.stderr):
         result = run_attack(args.input, args.target, args.out_dir, eps=args.epsilon,
-                            steps=args.steps, seed=args.seed, threshold=args.threshold)
+                            steps=args.steps, seed=args.seed, threshold=args.threshold,
+                            method=args.method)
     return {"success": True, "input": args.input, "model": MODEL_NAME,
             **result, "error": None}
 
@@ -37,7 +38,7 @@ def main():
     p_detect.add_argument("--input", required=True)
     p_detect.add_argument("--conf", type=float, default=0.25)
 
-    p_attack = sub.add_parser("attack", help="targeted PGD attack on one image")
+    p_attack = sub.add_parser("attack", help="targeted attack on one image")
     p_attack.add_argument("--input", required=True)
     p_attack.add_argument("--target", required=True, help='e.g. "potted plant"')
     p_attack.add_argument("--out-dir", required=True)
@@ -45,6 +46,7 @@ def main():
     p_attack.add_argument("--steps", type=int, default=50)
     p_attack.add_argument("--seed", type=int, default=0)
     p_attack.add_argument("--threshold", type=float, default=0.5)
+    p_attack.add_argument("--method", choices=["pgd", "fgsm"], default="pgd")
 
     args = parser.parse_args()
 
