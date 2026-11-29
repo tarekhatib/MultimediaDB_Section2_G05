@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "input": "images/motorcycle.jpg",
+  "model": "yolov8n.pt",
+  "attack": "fgsm_targeted",
+  "original_label": "motorcycle",
+  "target_label": "horse",
+  "method": "fgsm",
+  "eps": 8,
+  "steps": 1,
+  "seed": 0,
+  "candidates_attacked": 10,
+  "success_threshold": 0.5,
+  "attack_success": false,
+  "detections_after": [
+    {
+      "label": "motorcycle",
+      "confidence": 0.6252,
+      "bbox": [
+        62.1,
+        157.7,
+        426.4,
+        535.8
+      ]
+    }
+  ],
+  "linf": 8,
+  "psnr": 30.382,
+  "ssim": 0.877,
+  "images": {
+    "clean": "images/attack_details/motorcycle_clean640.png",
+    "poisoned": "images/attack_details/motorcycle_poisoned_fgsm_horse_eps8.png",
+    "difference": "images/attack_details/motorcycle_diff_fgsm_eps8_x20.png"
+  },
+  "timestamp": "2026-11-29T20:09:15+00:00",
+  "versions": {
+    "torch": "2.15.0",
+    "ultralytics": "8.4.216"
+  },
+  "error": null,
+  "out_dir_note": "files moved from attack_output/examples/ to images/ by scripts/generate_attack_examples.sh layout"
+}

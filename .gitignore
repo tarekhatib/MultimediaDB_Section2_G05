@@ -92,3 +92,11 @@ Thumbs.db
 
 # Generated restoration sweep images (Shokor); final figures go to report_assets/
 sweep_output/
+
+# Application data (database, imported copies, generated images)
+data/
+
+# Worktree symlinks to a shared venv are files, not directories, so `.venv/` misses them
+.venv
+# Scratch output of ad-hoc worker runs; the curated examples live in images/
+attack_output/

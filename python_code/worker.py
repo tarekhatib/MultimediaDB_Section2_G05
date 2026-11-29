@@ -30,6 +30,14 @@ def run_attack_command(args):
             **result, "error": None}
 
 
+def run_labels(_args):
+    from detector import get_model
+    with contextlib.redirect_stdout(sys.stderr):
+        names = get_model().names
+    return {"success": True, "model": MODEL_NAME,
+            "labels": [names[k] for k in sorted(names)], "error": None}
+
+
 def main():
     parser = argparse.ArgumentParser(description="MDIP Python worker")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -48,11 +56,15 @@ def main():
     p_attack.add_argument("--threshold", type=float, default=0.5)
     p_attack.add_argument("--method", choices=["pgd", "fgsm"], default="pgd")
 
+    sub.add_parser("labels", help="list the detector's class names (valid targets)")
+
     args = parser.parse_args()
 
     try:
         if args.command == "detect":
             result = run_detect(args)
+        elif args.command == "labels":
+            result = run_labels(args)
         else:
             result = run_attack_command(args)
         print(json.dumps(result))

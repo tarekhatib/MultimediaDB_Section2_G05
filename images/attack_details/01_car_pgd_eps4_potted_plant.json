@@ -1,0 +1,82 @@
+{
+  "success": true,
+  "input": "images/car.jpg",
+  "model": "yolov8n.pt",
+  "attack": "pgd_targeted",
+  "original_label": "car",
+  "target_label": "potted plant",
+  "method": "pgd",
+  "eps": 4,
+  "steps": 50,
+  "seed": 0,
+  "candidates_attacked": 9,
+  "success_threshold": 0.5,
+  "attack_success": true,
+  "detections_after": [
+    {
+      "label": "potted plant",
+      "confidence": 0.9989,
+      "bbox": [
+        88.5,
+        223.6,
+        586.8,
+        543.8
+      ]
+    },
+    {
+      "label": "keyboard",
+      "confidence": 0.7471,
+      "bbox": [
+        0.4,
+        538.8,
+        202.2,
+        639.7
+      ]
+    },
+    {
+      "label": "car",
+      "confidence": 0.3964,
+      "bbox": [
+        3.1,
+        120.3,
+        32.4,
+        141.3
+      ]
+    },
+    {
+      "label": "person",
+      "confidence": 0.3699,
+      "bbox": [
+        605.5,
+        0.0,
+        639.8,
+        70.0
+      ]
+    },
+    {
+      "label": "bicycle",
+      "confidence": 0.3598,
+      "bbox": [
+        60.5,
+        146.7,
+        109.2,
+        185.3
+      ]
+    }
+  ],
+  "linf": 4,
+  "psnr": 40.018,
+  "ssim": 0.9765,
+  "images": {
+    "clean": "images/attack_details/car_clean640.png",
+    "poisoned": "images/car_poisoned_pgd_potted_plant_eps4.png",
+    "difference": "images/attack_details/car_diff_pgd_eps4_x20.png"
+  },
+  "timestamp": "2026-11-29T20:08:38+00:00",
+  "versions": {
+    "torch": "2.15.0",
+    "ultralytics": "8.4.216"
+  },
+  "error": null,
+  "out_dir_note": "files moved from attack_output/examples/ to images/ by scripts/generate_attack_examples.sh layout"
+}

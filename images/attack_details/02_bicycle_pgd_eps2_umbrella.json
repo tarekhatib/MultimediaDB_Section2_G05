@@ -1,0 +1,72 @@
+{
+  "success": true,
+  "input": "images/bicycle.jpg",
+  "model": "yolov8n.pt",
+  "attack": "pgd_targeted",
+  "original_label": "bicycle",
+  "target_label": "umbrella",
+  "method": "pgd",
+  "eps": 2,
+  "steps": 100,
+  "seed": 0,
+  "candidates_attacked": 11,
+  "success_threshold": 0.5,
+  "attack_success": true,
+  "detections_after": [
+    {
+      "label": "umbrella",
+      "confidence": 0.9997,
+      "bbox": [
+        15.2,
+        58.9,
+        621.1,
+        632.6
+      ]
+    },
+    {
+      "label": "car",
+      "confidence": 0.4999,
+      "bbox": [
+        6.2,
+        46.2,
+        103.5,
+        129.4
+      ]
+    },
+    {
+      "label": "person",
+      "confidence": 0.4491,
+      "bbox": [
+        0.0,
+        10.9,
+        22.1,
+        323.1
+      ]
+    },
+    {
+      "label": "person",
+      "confidence": 0.3187,
+      "bbox": [
+        0.0,
+        10.7,
+        20.6,
+        167.6
+      ]
+    }
+  ],
+  "linf": 2,
+  "psnr": 43.807,
+  "ssim": 0.9895,
+  "images": {
+    "clean": "images/attack_details/bicycle_clean640.png",
+    "poisoned": "images/bicycle_poisoned_pgd_umbrella_eps2.png",
+    "difference": "images/attack_details/bicycle_diff_pgd_eps2_x20.png"
+  },
+  "timestamp": "2026-11-29T20:08:53+00:00",
+  "versions": {
+    "torch": "2.15.0",
+    "ultralytics": "8.4.216"
+  },
+  "error": null,
+  "out_dir_note": "files moved from attack_output/examples/ to images/ by scripts/generate_attack_examples.sh layout"
+}
