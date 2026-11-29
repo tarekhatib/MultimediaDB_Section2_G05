@@ -66,4 +66,32 @@ public final class OpenCvSupport {
         }
         return image;
     }
+
+    /**
+     * Writes an image, choosing the format from the file extension (e.g. {@code .png}).
+     * Creates missing parent folders. Works with non-ASCII paths, like {@link #readBgr}.
+     *
+     * @throws IOException if the extension is unsupported or the file cannot be written
+     */
+    public static void write(Path path, Mat image) throws IOException {
+        ensureLoaded();
+        String name = path.getFileName().toString();
+        int dot = name.lastIndexOf('.');
+        if (dot < 0) {
+            throw new IOException("No file extension to pick an image format: " + path);
+        }
+        MatOfByte encoded = new MatOfByte();
+        try {
+            if (!Imgcodecs.imencode(name.substring(dot), image, encoded)) {
+                throw new IOException("Could not encode image as " + name.substring(dot));
+            }
+            Path parent = path.toAbsolutePath().getParent();
+            if (parent != null) {
+                Files.createDirectories(parent);
+            }
+            Files.write(path, encoded.toArray());
+        } finally {
+            encoded.release();
+        }
+    }
 }

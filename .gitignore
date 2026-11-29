@@ -89,3 +89,6 @@ Thumbs.db
 *.bak
 *.swp
 *.db
+
+# Generated restoration sweep images (Shokor); final figures go to report_assets/
+sweep_output/
