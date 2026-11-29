@@ -168,6 +168,20 @@ class RestorerTest {
     }
 
     @Test
+    void qualityMetricsRankRestorationCorrectly() {
+        Mat clean = rectangleImage();
+        Mat noisy = saltAndPepper(clean);
+        Mat restored = track(Restorer.apply(noisy, List.of(FilterStep.median(3))));
+
+        assertEquals(1.0, ImageQuality.ssim(clean, track(clean.clone())), 1e-9);
+        assertTrue(ImageQuality.ssim(clean, restored) > ImageQuality.ssim(clean, noisy));
+        assertTrue(ImageQuality.ssim(clean, noisy) < 0.9);
+        assertTrue(ImageQuality.psnr(clean, restored) > ImageQuality.psnr(clean, noisy));
+        assertThrows(IllegalArgumentException.class,
+                () -> ImageQuality.ssim(clean, track(new Mat(8, 8, CvType.CV_8UC3))));
+    }
+
+    @Test
     void rejectsBadParameters() {
         Mat img = rectangleImage();
         assertThrows(IllegalArgumentException.class, () -> Restorer.apply(img, List.of(FilterStep.median(4))));
