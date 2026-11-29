@@ -1,27 +1,69 @@
-# System Architecture
+# System architecture
 
-## Product
-A Java desktop application for image ingestion, object detection, adversarial diagnosis, targeted poisoning, defensive restoration and content-based retrieval.
+A Java 21 desktop application (JavaFX) for image ingestion, object detection, adversarial
+diagnosis, targeted poisoning, defensive restoration and content-based retrieval. Python is used
+only as a worker process for the neural network.
 
-## High-level flow
-1. Ingest image and copy it into managed filesystem storage.
-2. Run detector and compute CBIR descriptors.
-3. Persist image, detection and descriptor records.
-4. Diagnose using at least two signals (for example CBIR-vs-detector disagreement plus high-frequency energy or prediction stability under mild blur).
-5. If clean: search reference images by target label, select reference and run targeted attack.
-6. If suspicious/poisoned: run restoration pipeline and re-evaluate detector.
-7. Save every output as a new image linked to its parent; persist parameters, metrics and logs.
-8. Browse status, lineage, detections, operations and retrieval results.
+```
+┌──────────────────────── JavaFX GUI (com.mdib.ui) ────────────────────────┐
+│ Overview · 1 Ingest · 2 Diagnose · 3a Restore / 3b Poison · 4 Audit ·    │
+│ Visual search · Settings          + lineage filmstrip, status bar         │
+└───────────────┬───────────────────────────────────────────────────────────┘
+                │ AppContext (background tasks, selection, refresh)
+┌───────────────▼────────────── Workbench (com.mdib.service) ───────────────┐
+│ LibraryService  AttackService  RestorationService  RetrievalService        │
+│ DiagnosisService (com.mdib.diagnosis)                                      │
+└──────┬──────────────────┬──────────────────────┬──────────────────────────┘
+       │                  │                      │
+┌──────▼─────────┐ ┌──────▼──────────────┐ ┌─────▼──────────────────────────┐
+│ Repositories   │ │ OpenCV (Java)       │ │ MlWorker → PythonWorker        │
+│ com.mdib.      │ │ cbir: HSV histogram │ │ ProcessBuilder → worker.py     │
+│ database       │ │ restoration: filters│ │ detect · attack · labels (JSON)│
+│ SQLite (JDBC)  │ │ diagnosis: HF energy│ │ YOLOv8n, PGD/FGSM (PyTorch)    │
+└──────┬─────────┘ └─────────────────────┘ └────────────────────────────────┘
+       │
+  data/mdib.db (metadata)      data/library · attacks · restored · work (files)
+```
 
-## Component ownership
-- Java/Tarek: application orchestration, JavaFX, SQLite/JDBC, ProcessBuilder integration.
-- Python/Ayoub: YOLO worker, targeted attacks, attack metrics.
-- Java/Shokor: OpenCV processing, CBIR descriptors/similarity, restoration.
+## Packages
+| Package | Contents | Owner |
+|---|---|---|
+| `app` | `Main` (GUI entry, F12 screenshot, tour mode), `Cli` (headless commands), `Tour` (scripted screenshot run) | Tarek |
+| `ui`, `ui.views` | `MainWindow`, `AppContext`, `LineageStrip`, `ImagePreview`, `ImagePicker`, one `View` per page, `theme.css` | Tarek |
+| `service` | `Workbench` (wiring, stats, environment checks), library/attack/restoration/retrieval services, `AppPaths`, `Checksums` | Tarek |
+| `database` | `DatabaseManager`, `DatabaseInitializer` (schema v2 + migration), one repository per table | Tarek |
+| `integration` | `MlWorker` interface, `PythonWorker` process client | Tarek |
+| `diagnosis` | `DiagnosisService`, `DiagnosisRule`, `Signal`, `HighFrequencyEnergy` | Tarek (rule); HF/blur values interim, see `team-audit.md` |
+| `cbir` | `HsvHistogram`, `HsvHistogramExtractor`, `HistogramSimilarity`, `HistogramRetriever`, `HistogramDemo` | Shokor |
+| `restoration` | `FilterStep`, `Restorer`, `ImageQuality`, `RecoverySweep` | Shokor |
+| `processing` | `OpenCvSupport` (native loading, read/write) | Shokor |
+| `python_code` | `worker.py`, `detector.py`, `attack.py`, `test_worker.py` | Ayoub |
 
-## Architectural principles
-- Java is the substantive core application language.
-- Python is a worker process for ML tasks.
-- SQLite stores metadata; image binaries live in filesystem storage.
-- Use relative paths and JSON contracts.
-- Original files are immutable; derived images are separate records.
-- Start with ProcessBuilder; avoid premature microservices.
+## Workflows (Part 3 of the specification)
+1. **Ingest** (`LibraryService.importImage`): copy into `data/library/` with a checksum-prefixed name,
+   skip duplicates by SHA-256, insert `images` (original), run `detect`, store the HSV descriptor.
+2. **Diagnose** (`DiagnosisService.diagnose`): three signals, decision, `diagnoses` row
+   (`diagnosis.md`).
+3. **If clean → poison** (`AttackService.attack`): search clean images by the target label to pick a
+   reference, call `worker attack`, store resized + poisoned images, detections, and the `attacks` row.
+4. **If poisoned → restore** (`RestorationService.restore`): run a filter chain with Shokor's
+   `Restorer`, save the output under `data/restored/`, re-detect, compare with the clean parent's
+   label, store `filter_runs` + ordered `filter_operations`.
+5. **Browse and audit**: status filter, lineage filmstrip (root → all descendants), detections with
+   boxes, attack/filter/diagnosis logs.
+6. **Retrieve**: query by example image (histogram intersection, top k) or by detected label.
+
+Every derived file is a new `images` row pointing to its parent; originals are never modified.
+
+## Threading
+JDBC, OpenCV and worker calls never run on the JavaFX thread. `AppContext.run` and `AppContext.load`
+execute them on a single background executor and deliver results with `Platform.runLater`; while a
+job runs, a busy overlay names it and blocks input, so two jobs never overlap. `Workbench` is shared by GUI and
+CLI, so both behave the same.
+
+## Principles
+- Java is the substantive application; Python is a replaceable worker behind `MlWorker`.
+- SQLite holds metadata; image binaries are files referenced by relative paths (no BLOBs).
+- Paths are resolved from the project root, so the same checkout runs on macOS and Windows.
+- Everything needed to reproduce a result (seed, ε, steps, filter parameters, model and library
+  versions) is persisted as JSON with the record.
