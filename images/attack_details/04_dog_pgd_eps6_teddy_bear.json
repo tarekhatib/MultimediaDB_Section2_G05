@@ -1,0 +1,82 @@
+{
+  "success": true,
+  "input": "images/dog.jpg",
+  "model": "yolov8n.pt",
+  "attack": "pgd_targeted",
+  "original_label": "dog",
+  "target_label": "teddy bear",
+  "method": "pgd",
+  "eps": 6,
+  "steps": 30,
+  "seed": 0,
+  "candidates_attacked": 11,
+  "success_threshold": 0.5,
+  "attack_success": true,
+  "detections_after": [
+    {
+      "label": "teddy bear",
+      "confidence": 0.8707,
+      "bbox": [
+        225.5,
+        79.9,
+        548.3,
+        583.1
+      ]
+    },
+    {
+      "label": "person",
+      "confidence": 0.643,
+      "bbox": [
+        469.4,
+        240.0,
+        511.3,
+        288.2
+      ]
+    },
+    {
+      "label": "cup",
+      "confidence": 0.4544,
+      "bbox": [
+        174.9,
+        429.5,
+        220.5,
+        488.6
+      ]
+    },
+    {
+      "label": "bottle",
+      "confidence": 0.3822,
+      "bbox": [
+        205.8,
+        396.8,
+        262.2,
+        492.6
+      ]
+    },
+    {
+      "label": "cup",
+      "confidence": 0.3063,
+      "bbox": [
+        201.8,
+        393.9,
+        262.3,
+        492.9
+      ]
+    }
+  ],
+  "linf": 6,
+  "psnr": 37.363,
+  "ssim": 0.9262,
+  "images": {
+    "clean": "images/attack_details/dog_clean640.png",
+    "poisoned": "images/dog_poisoned_pgd_teddy_bear_eps6.png",
+    "difference": "images/attack_details/dog_diff_pgd_eps6_x20.png"
+  },
+  "timestamp": "2026-11-29T20:09:11+00:00",
+  "versions": {
+    "torch": "2.15.0",
+    "ultralytics": "8.4.216"
+  },
+  "error": null,
+  "out_dir_note": "files moved from attack_output/examples/ to images/ by scripts/generate_attack_examples.sh layout"
+}

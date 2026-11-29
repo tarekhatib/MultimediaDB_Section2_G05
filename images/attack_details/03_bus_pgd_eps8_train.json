@@ -1,0 +1,102 @@
+{
+  "success": true,
+  "input": "images/bus.jpg",
+  "model": "yolov8n.pt",
+  "attack": "pgd_targeted",
+  "original_label": "bus",
+  "target_label": "train",
+  "method": "pgd",
+  "eps": 8,
+  "steps": 50,
+  "seed": 0,
+  "candidates_attacked": 10,
+  "success_threshold": 0.5,
+  "attack_success": true,
+  "detections_after": [
+    {
+      "label": "train",
+      "confidence": 0.9988,
+      "bbox": [
+        3.7,
+        187.0,
+        622.5,
+        509.6
+      ]
+    },
+    {
+      "label": "person",
+      "confidence": 0.6232,
+      "bbox": [
+        246.6,
+        344.5,
+        272.8,
+        395.4
+      ]
+    },
+    {
+      "label": "person",
+      "confidence": 0.5403,
+      "bbox": [
+        161.9,
+        324.6,
+        186.3,
+        384.6
+      ]
+    },
+    {
+      "label": "person",
+      "confidence": 0.2963,
+      "bbox": [
+        622.4,
+        244.2,
+        636.6,
+        283.9
+      ]
+    },
+    {
+      "label": "person",
+      "confidence": 0.2894,
+      "bbox": [
+        282.2,
+        84.0,
+        306.8,
+        133.3
+      ]
+    },
+    {
+      "label": "bottle",
+      "confidence": 0.2867,
+      "bbox": [
+        422.1,
+        262.8,
+        456.0,
+        343.3
+      ]
+    },
+    {
+      "label": "bottle",
+      "confidence": 0.2735,
+      "bbox": [
+        406.9,
+        257.8,
+        428.3,
+        352.6
+      ]
+    }
+  ],
+  "linf": 8,
+  "psnr": 34.292,
+  "ssim": 0.9453,
+  "images": {
+    "clean": "images/attack_details/bus_clean640.png",
+    "poisoned": "images/bus_poisoned_pgd_train_eps8.png",
+    "difference": "images/attack_details/bus_diff_pgd_eps8_x20.png"
+  },
+  "timestamp": "2026-11-29T20:09:03+00:00",
+  "versions": {
+    "torch": "2.15.0",
+    "ultralytics": "8.4.216"
+  },
+  "error": null,
+  "out_dir_note": "files moved from attack_output/examples/ to images/ by scripts/generate_attack_examples.sh layout"
+}

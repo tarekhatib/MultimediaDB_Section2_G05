@@ -1,0 +1,62 @@
+{
+  "success": true,
+  "input": "images/motorcycle.jpg",
+  "model": "yolov8n.pt",
+  "attack": "pgd_targeted",
+  "original_label": "motorcycle",
+  "target_label": "horse",
+  "method": "pgd",
+  "eps": 3,
+  "steps": 75,
+  "seed": 7,
+  "candidates_attacked": 10,
+  "success_threshold": 0.5,
+  "attack_success": true,
+  "detections_after": [
+    {
+      "label": "horse",
+      "confidence": 0.9999,
+      "bbox": [
+        63.4,
+        95.7,
+        640.0,
+        540.4
+      ]
+    },
+    {
+      "label": "person",
+      "confidence": 0.3436,
+      "bbox": [
+        68.8,
+        297.0,
+        639.0,
+        640.0
+      ]
+    },
+    {
+      "label": "cat",
+      "confidence": 0.2815,
+      "bbox": [
+        482.6,
+        9.6,
+        636.3,
+        143.0
+      ]
+    }
+  ],
+  "linf": 3,
+  "psnr": 40.924,
+  "ssim": 0.9855,
+  "images": {
+    "clean": "images/attack_details/motorcycle_clean640.png",
+    "poisoned": "images/motorcycle_poisoned_pgd_horse_eps3.png",
+    "difference": "images/attack_details/motorcycle_diff_pgd_eps3_x20.png"
+  },
+  "timestamp": "2026-11-29T20:10:23+00:00",
+  "versions": {
+    "torch": "2.15.0",
+    "ultralytics": "8.4.216"
+  },
+  "error": null,
+  "out_dir_note": "files moved from attack_output/examples/ to images/ by scripts/generate_attack_examples.sh layout"
+}
