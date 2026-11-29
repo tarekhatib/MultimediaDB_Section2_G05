@@ -94,15 +94,19 @@ public final class RecoverySweep {
         Files.createDirectories(outDir);
 
         List<Row> rows = new ArrayList<>();
+        // "<clean file name>|<filter>" -> does the filter keep the clean image's label?
+        // Keyed by file name because cases from the same source share an identical clean image.
+        Map<String, Boolean> cleanKept = new LinkedHashMap<>();
         for (Path jsonFile : jsonFiles) {
-            rows.addAll(runCase(jsonFile, outDir, python, worker));
+            rows.addAll(runCase(jsonFile, outDir, python, worker, cleanKept));
         }
         writeCsv(outDir.resolve("recovery.csv"), rows);
-        writeSummary(outDir.resolve("summary.csv"), rows);
+        writeSummary(outDir.resolve("summary.csv"), rows, cleanKept);
         System.out.println("Wrote " + outDir.resolve("recovery.csv") + " and summary.csv");
     }
 
-    private static List<Row> runCase(Path jsonFile, Path outDir, String python, String worker)
+    private static List<Row> runCase(Path jsonFile, Path outDir, String python, String worker,
+                                     Map<String, Boolean> cleanKept)
             throws IOException, InterruptedException {
         JsonNode attack = JSON.readTree(jsonFile.toFile());
         if (!attack.path("attack_success").asBoolean(false)) {
@@ -145,6 +149,24 @@ public final class RecoverySweep {
                         ImageQuality.ssim(clean, restored), ImageQuality.psnr(clean, restored));
                 rows.add(row);
                 print(row);
+
+                // Side effect check: the same filter must not break an unpoisoned image.
+                String cleanName = cleanPath.getFileName().toString();
+                String key = cleanName + "|" + c.getKey();
+                if (!cleanKept.containsKey(key)) {
+                    Mat filteredClean = Restorer.apply(clean, c.getValue());
+                    try {
+                        Path cleanOut = outDir.resolve("clean_checks")
+                                .resolve(cleanName.replaceFirst("\\.png$", "")).resolve(c.getKey() + ".png");
+                        OpenCvSupport.write(cleanOut, filteredClean);
+                        Detection d = detect(python, worker, cleanOut);
+                        cleanKept.put(key, isRecovered(d, original, threshold));
+                        System.out.printf(Locale.ROOT, "  %-14s on CLEAN: top=%-14s %.3f  kept=%b%n",
+                                c.getKey(), d.label(), d.confidence(), cleanKept.get(key));
+                    } finally {
+                        filteredClean.release();
+                    }
+                }
                 // Best per family: recovered first, then highest SSIM to the clean image.
                 String family = c.getKey().substring(0, c.getKey().indexOf('_'));
                 Row best = bestPerFamily.get(family);
@@ -227,22 +249,43 @@ public final class RecoverySweep {
         Files.writeString(file, sb.toString());
     }
 
-    /** One row per filter: recovery rate over all images, mean SSIM and PSNR to clean. */
-    private static void writeSummary(Path file, List<Row> rows) throws IOException {
+    /**
+     * One row per filter: recovery rate over poisoned images, how many clean images keep
+     * their label, mean SSIM and PSNR to clean. Prints the operating point: the filter with
+     * the highest mean SSIM among those that recover every poisoned image and keep every
+     * clean one.
+     */
+    private static void writeSummary(Path file, List<Row> rows, Map<String, Boolean> cleanKept) throws IOException {
         Map<String, List<Row>> byFilter = new LinkedHashMap<>();
         rows.forEach(r -> byFilter.computeIfAbsent(r.filter(), k -> new ArrayList<>()).add(r));
-        StringBuilder sb = new StringBuilder("filter,images,recovered,recovery_rate,mean_ssim,mean_psnr\n");
-        System.out.println("\nfilter          images  recovered  rate   meanSSIM  meanPSNR");
+        StringBuilder sb = new StringBuilder(
+                "filter,images,recovered,recovery_rate,clean_images,clean_kept,mean_ssim,mean_psnr\n");
+        System.out.println("\nfilter          images  recovered  rate   clean kept  meanSSIM  meanPSNR");
+        String operatingPoint = null;
+        double bestSsim = -1;
         for (Map.Entry<String, List<Row>> e : byFilter.entrySet()) {
             List<Row> rs = e.getValue();
             long rec = rs.stream().filter(Row::recovered).count();
             double ssim = rs.stream().mapToDouble(Row::ssim).average().orElse(0);
             double psnr = rs.stream().mapToDouble(r -> Math.min(r.psnr(), 99)).average().orElse(0);
             double rate = (double) rec / rs.size();
-            sb.append(String.format(Locale.ROOT, "%s,%d,%d,%.3f,%.4f,%.2f%n", e.getKey(), rs.size(), rec, rate, ssim, psnr));
-            System.out.printf(Locale.ROOT, "%-14s %6d %10d  %5.2f   %.4f    %6.2f%n", e.getKey(), rs.size(), rec, rate, ssim, psnr);
+            List<Boolean> clean = cleanKept.entrySet().stream()
+                    .filter(k -> k.getKey().endsWith("|" + e.getKey())).map(Map.Entry::getValue).toList();
+            long kept = clean.stream().filter(b -> b).count();
+            sb.append(String.format(Locale.ROOT, "%s,%d,%d,%.3f,%d,%d,%.4f,%.2f%n",
+                    e.getKey(), rs.size(), rec, rate, clean.size(), kept, ssim, psnr));
+            System.out.printf(Locale.ROOT, "%-14s %6d %10d  %5.2f   %5s       %.4f    %6.2f%n",
+                    e.getKey(), rs.size(), rec, rate, clean.isEmpty() ? "-" : kept + "/" + clean.size(), ssim, psnr);
+            if (!clean.isEmpty() && rec == rs.size() && kept == clean.size() && ssim > bestSsim) {
+                operatingPoint = e.getKey();
+                bestSsim = ssim;
+            }
         }
         Files.writeString(file, sb.toString());
+        System.out.println(operatingPoint == null
+                ? "\nNo filter recovers every poisoned image while keeping every clean one."
+                : String.format(Locale.ROOT, "%nOperating point: %s (recovers all, keeps all clean, mean SSIM %.4f)",
+                        operatingPoint, bestSsim));
     }
 
     /** Side-by-side tiles with the detector's top label under each. */

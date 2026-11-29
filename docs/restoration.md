@@ -66,9 +66,12 @@ java_code/mvnw -f java_code/pom.xml compile exec:java -Dexec.mainClass=com.mdib.
 ```
 
 Outputs in `sweep_output/results/` (git-ignored): `recovery.csv` (image × filter),
-`summary.csv` (recovery rate and mean SSIM per filter) and `grid_<image>.png`
-(clean | poisoned | best setting per filter family, detector label under each; green =
-original label, red = wrong).
+`summary.csv` (recovery rate, clean-image check and mean SSIM per filter) and
+`grid_<image>.png` (clean | poisoned | best setting per filter family, detector label under
+each; green = original label, red = wrong). Every filter is also run on each clean image
+(`clean_checks/`) to check it does not change a correct prediction. The sweep prints the
+operating point: the highest mean SSIM among filters that recover every poisoned image
+**and** keep every clean image's label.
 
 ## Results (2026-11-29, Windows, YOLOv8n, PGD)
 
@@ -76,29 +79,36 @@ original label, red = wrong).
 label `person` at 640 px), targets train / potted plant / teddy bear, ε = 4 and 8 /255.
 All 6 attacks succeeded (PSNR 34–40 dB to clean).
 
-| Filter | Recovered | Rate | Mean SSIM to clean | Mean PSNR (dB) |
+| Filter | Poisoned recovered | Clean kept | Mean SSIM to clean | Mean PSNR (dB) |
 |---|---|---|---|---|
-| poisoned (no filter) | 0/6 | 0.00 | 0.921 | 38.0 |
-| gaussian k3 / k5 / k7 / k9 | 2 / 5 / 6 / 4 | 0.33 / 0.83 / **1.00** / 0.67 | 0.875 / 0.830 / 0.778 / 0.745 | 30.8 / 28.7 / 26.9 / 26.0 |
-| median k3 / k5 / k7 | 3 / 6 / 5 | 0.50 / **1.00** / 0.83 | 0.829 / 0.765 / 0.717 | 30.3 / 27.5 / 25.6 |
-| bilateral d5 / **d9** | 3 / 6 | 0.50 / **1.00** | 0.937 / **0.887** | 36.8 / 33.3 |
-| JPEG q90 / q75 / q50 | 0 / 3 / 5 | 0.00 / 0.50 / 0.83 | 0.922 / 0.908 / 0.886 | 36.7 / 34.4 / 32.3 |
+| poisoned (no filter) | 0/6 | – | 0.921 | 38.0 |
+| gaussian k3 / k5 / k7 / k9 | 2 / 5 / **6** / 4 | 2 / 2 / 1 / 1 (of 2) | 0.875 / 0.830 / 0.778 / 0.745 | 30.8 / 28.7 / 26.9 / 26.0 |
+| median k3 / **k5** / k7 | 3 / **6** / 5 | 2 / **2** / 2 | 0.829 / **0.765** / 0.717 | 30.3 / 27.5 / 25.6 |
+| bilateral d5 / d9 | 3 / **6** | 2 / 1 | 0.937 / 0.887 | 36.8 / 33.3 |
+| JPEG q90 / q75 / q50 | 0 / 3 / 5 | 2 / 2 / 1 | 0.922 / 0.908 / 0.886 | 36.7 / 34.4 / 32.3 |
 
-**Operating point: bilateral, d = 9, σ_colour = σ_space = 75.** It is one of three settings
-that recover all 6 images, and keeps the most of the clean image (SSIM 0.887 vs 0.778 for
-Gaussian k7 and 0.765 for median k5), because it smooths the perturbation inside regions
-but keeps object edges.
+**Operating point: median filter, k = 5.** It is the only setting that recovers all 6
+poisoned images *and* leaves both clean images' predictions unchanged. Median suits this
+attack because PGD's perturbation is many small independent pixel changes, which a median
+replaces with a neighbourhood value while keeping step edges.
+
+**Runner-up: bilateral d = 9.** It also recovers 6/6 and keeps much more detail (SSIM 0.887
+vs 0.765), but on the clean bus photo it flips the top label from `person` (0.895) to `bus`
+(0.899). The bus really is in that photo and the two scores were almost tied, so this is a
+switch between two genuine objects rather than a destroyed object. Gaussian k7/k9 and
+JPEG q50 do the same on that photo. With a less strict success rule (original label
+anywhere in the detections, not only on top), bilateral d9 would be the better choice.
 
 Observations:
-- Too gentle leaves the attack in place: Gaussian/median k3, bilateral d5 and JPEG q90.
-- Too strong destroys the object: Gaussian k9 and median k7 on the bus image make YOLO
-  report `bus` instead of `person`.
+- Too gentle leaves the attack in place: Gaussian/median k3, bilateral d5, JPEG q90.
+- Too strong changes the prediction: Gaussian k9 and median k7 on the poisoned bus image,
+  and Gaussian k7+ / bilateral d9 / JPEG q50 on the clean bus image, make YOLO report `bus`.
 - Stronger attacks (ε = 8) need stronger filters: Gaussian k3 and bilateral d5 fail there.
 
-Limitations: only 2 source images; the clean images were not filtered, so false changes on
-clean inputs are not measured yet; recovery threshold 0.5 equals the attack's success bar.
+Limitations: only 2 source images (2 clean checks per filter); "recovered" and "kept" use
+the top-1 label at confidence ≥ 0.5, which is harsh on multi-object photos like `bus.jpg`.
 
 ## Next
 
 - Diagnosis signals: high-frequency energy and label stability under mild blur.
-- Run the sweep on more images (and on the clean images, to check filters do not break them).
+- Run the sweep on more images.
