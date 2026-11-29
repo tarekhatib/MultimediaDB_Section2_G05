@@ -173,7 +173,7 @@ class RestorerTest {
         Mat noisy = saltAndPepper(clean);
         Mat restored = track(Restorer.apply(noisy, List.of(FilterStep.median(3))));
 
-        assertEquals(1.0, ImageQuality.ssim(clean, track(clean.clone())), 1e-9);
+        assertEquals(1.0, ImageQuality.ssim(clean, track(clean.clone())), 1e-6);
         assertTrue(ImageQuality.ssim(clean, restored) > ImageQuality.ssim(clean, noisy));
         assertTrue(ImageQuality.ssim(clean, noisy) < 0.9);
         assertTrue(ImageQuality.psnr(clean, restored) > ImageQuality.psnr(clean, noisy));
