@@ -58,6 +58,7 @@ public final class LibraryView implements View {
 
         ScrollPane gridScroll = Ui.scroll(grid);
         grid.setPrefWrapLength(600);
+        gridScroll.viewportBoundsProperty().addListener((o, a, b) -> grid.setPrefWrapLength(Math.max(200, b.getWidth() - 6)));
         grid.setStyle("-fx-padding: 2;");
         ScrollPane detailScroll = Ui.scroll(detail);
         detailScroll.setMinWidth(500);

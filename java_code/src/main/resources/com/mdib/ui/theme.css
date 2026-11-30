@@ -71,7 +71,7 @@
 
 /* ---------- lineage filmstrip (selected image's chain) ---------- */
 .filmstrip { -fx-background-color: -c-well; -fx-border-color: -c-line transparent transparent transparent; -fx-border-width: 1 0 0 0;
-    -fx-padding: 8 16 8 16; -fx-spacing: 10; -fx-alignment: center-left; -fx-min-height: 92; -fx-pref-height: 92; }
+    -fx-padding: 8 16 8 16; -fx-spacing: 10; -fx-alignment: center-left; -fx-min-height: 122; -fx-pref-height: 122; }
 .filmstrip-title { -fx-font-family: "Menlo"; -fx-font-size: 10.5px; -fx-text-fill: -c-muted; -fx-min-width: 92; }
 .frame { -fx-spacing: 3; -fx-padding: 3; -fx-cursor: hand; -fx-border-width: 0 0 2 0; -fx-border-color: transparent;
     -fx-background-color: transparent; }

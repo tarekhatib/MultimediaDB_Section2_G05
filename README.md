@@ -118,7 +118,7 @@ file name is YOLOv8n's top-1 confidence, measured again on that exact file and r
 (so 0.9989 shows as 1.00); multi-word labels use hyphens. Attacked and repaired images are 640×640, the
 resolution the attack works at; originals are the full-resolution photos saved losslessly as PNG.
 All rows come from the app's own database records (attack and filter-run ids in
-[`docs/acceptance/images_manifest.json`](docs/acceptance/images_manifest.json)) and are rebuilt with
+[`docs/attack_examples/images_manifest.json`](docs/attack_examples/images_manifest.json)) and are rebuilt with
 `scripts/build_submission_images.py`.
 
 | Attacked | Attack | ε | PSNR / SSIM | Repaired | Recovered |
@@ -137,8 +137,8 @@ still give truck). The reference-guided PGD attack resists bilateral d9 and is r
 
 ## Tests
 ```bash
-cd java_code && ./mvnw test                                   # 44 JUnit tests
-cd python_code && .venv/bin/python -m unittest test_worker -v # 4 tests
+cd java_code && ./mvnw test                                   # 45 JUnit tests
+cd python_code && .venv/bin/python -m unittest test_worker -v # 6 tests
 ```
 The Java suite covers the repositories and migration, the diagnosis rule, the
 import → attack → diagnose → restore workflow (with a scripted fake worker), CBIR, restoration and
@@ -151,8 +151,8 @@ the real Python worker.
 - [Diagnosis](docs/diagnosis.md): the three-signal rule and its measured evaluation
 - [CBIR descriptor](docs/cbir-descriptor.md) and [restoration](docs/restoration.md) (Shokor)
 - [Attack examples](docs/attack_examples/ATTACKS.md) and the [Python worker README](python_code/README.md) (Ayoub)
-- [Screenshots](docs/screenshots/README.md), [team audit](docs/team-audit.md),
-  [progress log](docs/progress-log.md)
+- [Screenshots](docs/screenshots/README.md)
+- [Presentation](docs/deliverables/presentation/mdib_presentation.pptx) (speaker notes in the notes pane) and the [report](report.pdf)
 
 ## Troubleshooting
 | Symptom | Fix |
@@ -167,6 +167,6 @@ the real Python worker.
 
 ## Academic integrity and AI assistance
 Parts of the Java application, GUI, tests and documentation were written with the help of an AI
-coding assistant (Claude Code) under Tarek's direction and review; see
-[`docs/progress-log.md`](docs/progress-log.md#ai-assistance-disclosure). Algorithms owned by Ayoub
+coding assistant (Claude Code) under Tarek's direction and review; see the
+*AI assistance* paragraph of [`report.pdf`](report.pdf). Algorithms owned by Ayoub
 (worker, attacks) and Shokor (CBIR, restoration) are their own work and are used unchanged.

@@ -47,8 +47,8 @@ Five source photos (originals in `images/` as `<object>_<accuracy>.png`, JPGs in
 dog (1264×848) and motorcycle (1173×860), all 8-bit RGB JPEG, plus the two Ultralytics sample
 photos (`bus.jpg`, `zidane.jpg`) used in the first restoration study.
 The format rule comes from the assignment (p. 1): poisoned images stay 8-bit unsigned RGB in
-[0, 255] with no clipping or visible saturation. How the outputs meet it is in
-`docs/acceptance/image_format.md`.
+[0, 255] with no clipping or visible saturation. Every output is a lossless PNG
+with three uint8 channels, and its L∞ distance to the clean parent never exceeds ε.
 
 ## 3. Method
 
@@ -344,7 +344,7 @@ the blur, matching its resistance to bilateral d9.
 `<object>_<acc>_to_<newObject>_<newAcc>_yolov8n_<attack>.png`, repaired
 `<object>_<attackedObject>_<repairedObject>_<newAcc>_<repair>.png`. No boxes or labels are drawn. Every
 accuracy is YOLOv8n's top-1 confidence measured again on that file (two decimals). All seven rows are
-app records (attack and filter-run ids in `docs/acceptance/images_manifest.json`), measured 2026-11-30.
+app records (attack and filter-run ids in `docs/attack_examples/images_manifest.json`), measured 2026-11-30.
 
 | Original | Attack, ε | Attacked top-1 | PSNR / SSIM | Repair | Repaired top-1 |
 |---|---|---|---|---|---|
@@ -424,7 +424,7 @@ no claim about them. The protocol we would follow:
   study (PRs #1, #5).
 - **Tarek:** Java application, database, JavaFX GUI, integration, diagnosis rule and signal
   measurements, the five deliverable attacks, the five-image restoration study, this report. Since
-  2026-11-29 Tarek is the sole owner of all remaining work (`docs/team-audit.md`).
+  2026-11-29 Tarek is the sole owner of all remaining work.
 
 **AI assistance.** Tarek used Claude Code (Anthropic) as a coding and writing assistant. Under his
 direction it wrote, and he reviewed:
@@ -436,8 +436,7 @@ direction it wrote, and he reviewed:
   report.
 
 It also ran the tool to produce the measurements quoted here. Ayoub's attack code and Shokor's CBIR
-and restoration code were written by them and used with the changes listed in
-`docs/team-audit.md`; the largest is the reference guide in `attack.py`. All numbers come from recorded runs; none were estimated.
+and restoration code were written by them and used with few changes; the largest is the reference guide in `attack.py`. All numbers come from recorded runs; none were estimated.
 
 ## Appendix A. Algorithms
 

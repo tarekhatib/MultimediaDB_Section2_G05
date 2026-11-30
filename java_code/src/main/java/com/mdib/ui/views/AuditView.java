@@ -49,7 +49,7 @@ public final class AuditView implements View {
         col(attacks, "Source", a -> "#" + a.sourceImageId(), 70);
         col(attacks, "Output", a -> "#" + a.outputImageId(), 70);
         col(attacks, "Reference", a -> a.referenceImageId() == null ? "—" : "#" + a.referenceImageId(), 80);
-        col(attacks, "Type", AttackRecord::attackType, 110);
+        col(attacks, "Type", AttackRecord::attackType, 230);
         col(attacks, "Original → target", a -> p(a.parametersJson()).path("original_label").asText() + " → " + a.targetLabel(), 190);
         col(attacks, "ε", a -> String.format(Locale.ROOT, "%.0f/255", a.epsilon()), 70);
         col(attacks, "Steps", a -> String.valueOf(p(a.parametersJson()).path("steps").asInt()), 60);
@@ -84,6 +84,7 @@ public final class AuditView implements View {
 
         for (TableView<?> t : List.of(attacks, runs, diagnoses)) {
             t.setPlaceholder(Ui.label("Nothing recorded yet.", "muted"));
+            t.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
             t.setPrefHeight(420);
         }
         VBox runBox = new VBox(10, runs, Ui.card(Ui.label("Ordered filter log", "section-title"), opsLabel));

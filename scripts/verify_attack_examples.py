@@ -92,7 +92,7 @@ def main():
                   "iterative PGD at eps = 3 did (top label horse, 0.9999). This matches the worker README: "
                   "PGD's many small projected steps find a perturbation that a single gradient-sign step misses."]
     lines += ["", "## Source images", ""]
-    lines.append("Format rule (assignment PDF p. 1) and how the outputs meet it: `docs/acceptance/image_format.md`. "
+    lines.append("Format rule (assignment PDF p. 1): lossless uint8 RGB, L∞ ≤ ε to the clean parent. "
                  "Clean originals are never modified.")
     lines.append("")
     for src in SOURCES:
