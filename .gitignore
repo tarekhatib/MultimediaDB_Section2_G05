@@ -98,5 +98,5 @@ data/
 
 # Worktree symlinks to a shared venv are files, not directories, so `.venv/` misses them
 .venv
-# Scratch output of ad-hoc worker runs; the curated examples live in images/
+# Scratch output of ad-hoc worker runs; the curated examples live in images/ and docs/attack_examples/
 attack_output/

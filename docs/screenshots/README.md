@@ -3,7 +3,7 @@
 Genuine captures of the running JavaFX application (1440×900 scene snapshots), produced by the
 scripted walkthrough in `java_code/src/main/java/com/mdib/app/Tour.java`. The tour drives the real
 window by firing the screens' own buttons; every step hits the SQLite database and the Python worker
-(YOLOv8n). Nothing is mocked. Starting data: the five originals in `images/` imported via the CLI,
+(YOLOv8n). Nothing is mocked. Starting data: the five source photos (now `images/<object>_<accuracy>.png`) imported via the CLI,
 plus one attack (car → potted plant, PGD ε=4/255, 50 steps), which produced images #6 (640² clean)
 and #7 (poisoned).
 

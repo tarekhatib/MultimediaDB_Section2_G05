@@ -1,0 +1,96 @@
+{
+  "generated_from": "docs/attack_examples/attack_details/0[1-5]_*.json (worker output, verified by scripts/verify_attack_examples.py)",
+  "note": "All five use PGD with different epsilon/steps/seed configurations; FGSM (example 06) failed and is kept as a comparison, not a deliverable.",
+  "examples": [
+    {
+      "source": "docs/attack_examples/car.jpg",
+      "output": "docs/attack_examples/car_poisoned_pgd_potted_plant_eps4.png",
+      "details": "docs/attack_examples/attack_details/01_car_pgd_eps4_potted_plant.json",
+      "attack": "pgd eps=4 steps=50 seed=0",
+      "method": "pgd",
+      "target": "potted plant",
+      "original_label": "car",
+      "attack_success": true,
+      "metrics": {
+        "top_label_after": "potted plant",
+        "top_confidence_after": 0.9989,
+        "linf": 4,
+        "psnr": 40.018,
+        "ssim": 0.9765,
+        "success_threshold": 0.5
+      }
+    },
+    {
+      "source": "docs/attack_examples/bicycle.jpg",
+      "output": "docs/attack_examples/bicycle_poisoned_pgd_umbrella_eps2.png",
+      "details": "docs/attack_examples/attack_details/02_bicycle_pgd_eps2_umbrella.json",
+      "attack": "pgd eps=2 steps=100 seed=0",
+      "method": "pgd",
+      "target": "umbrella",
+      "original_label": "bicycle",
+      "attack_success": true,
+      "metrics": {
+        "top_label_after": "umbrella",
+        "top_confidence_after": 0.9997,
+        "linf": 2,
+        "psnr": 43.807,
+        "ssim": 0.9895,
+        "success_threshold": 0.5
+      }
+    },
+    {
+      "source": "docs/attack_examples/bus.jpg",
+      "output": "docs/attack_examples/bus_poisoned_pgd_train_eps8.png",
+      "details": "docs/attack_examples/attack_details/03_bus_pgd_eps8_train.json",
+      "attack": "pgd eps=8 steps=50 seed=0",
+      "method": "pgd",
+      "target": "train",
+      "original_label": "bus",
+      "attack_success": true,
+      "metrics": {
+        "top_label_after": "train",
+        "top_confidence_after": 0.9988,
+        "linf": 8,
+        "psnr": 34.292,
+        "ssim": 0.9453,
+        "success_threshold": 0.5
+      }
+    },
+    {
+      "source": "docs/attack_examples/dog.jpg",
+      "output": "docs/attack_examples/dog_poisoned_pgd_teddy_bear_eps6.png",
+      "details": "docs/attack_examples/attack_details/04_dog_pgd_eps6_teddy_bear.json",
+      "attack": "pgd eps=6 steps=30 seed=0",
+      "method": "pgd",
+      "target": "teddy bear",
+      "original_label": "dog",
+      "attack_success": true,
+      "metrics": {
+        "top_label_after": "teddy bear",
+        "top_confidence_after": 0.8707,
+        "linf": 6,
+        "psnr": 37.363,
+        "ssim": 0.9262,
+        "success_threshold": 0.5
+      }
+    },
+    {
+      "source": "docs/attack_examples/motorcycle.jpg",
+      "output": "docs/attack_examples/motorcycle_poisoned_pgd_horse_eps3.png",
+      "details": "docs/attack_examples/attack_details/05_motorcycle_pgd_eps3_horse.json",
+      "attack": "pgd eps=3 steps=75 seed=7",
+      "method": "pgd",
+      "target": "horse",
+      "original_label": "motorcycle",
+      "attack_success": true,
+      "metrics": {
+        "top_label_after": "horse",
+        "top_confidence_after": 0.9999,
+        "linf": 3,
+        "psnr": 40.924,
+        "ssim": 0.9855,
+        "success_threshold": 0.5
+      }
+    }
+  ]
+}

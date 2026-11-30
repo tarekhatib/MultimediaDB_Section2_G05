@@ -36,6 +36,8 @@ final class FakeWorker implements MlWorker {
     /** Image ids whose diagnosis blur copy should be detected as {@link #defaultLabel} (label flip). */
     final Set<Long> blurFlips = new HashSet<>();
     int detectCalls;
+    /** The last attack request, so tests can check what the service sent. */
+    AttackRequest lastAttack;
 
     @Override
     public JsonNode detect(Path imagePath) {
@@ -80,6 +82,7 @@ final class FakeWorker implements MlWorker {
 
     @Override
     public JsonNode attack(AttackRequest req) throws IOException {
+        lastAttack = req;
         Files.createDirectories(req.outputDirectory());
         String stem = req.input().getFileName().toString().replaceFirst("\\.[^.]+$", "");
         Path clean = req.outputDirectory().resolve(stem + "_clean640.png");

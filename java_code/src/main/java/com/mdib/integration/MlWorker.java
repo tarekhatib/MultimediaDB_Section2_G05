@@ -22,11 +22,21 @@ public interface MlWorker {
     /** The detector's class names, i.e. the valid attack targets. */
     List<String> labels() throws IOException, InterruptedException;
 
-    /** Parameters of one targeted attack; epsilon is in /255 units, as the worker expects. */
+    /**
+     * Parameters of one targeted attack; epsilon is in /255 units, as the worker expects.
+     * {@code reference} is the image the user chose as the target guide (or null): the worker
+     * adds a feature-matching term that pulls the source toward that image's target object.
+     */
     record AttackRequest(Path input, String target, Path outputDirectory, String method,
-                         int epsilon, int steps, int seed, double threshold) {
+                         int epsilon, int steps, int seed, double threshold, Path reference) {
 
         public static final List<String> METHODS = List.of("pgd", "fgsm");
+
+        /** A label-only attack (no reference guide). */
+        public AttackRequest(Path input, String target, Path outputDirectory, String method,
+                             int epsilon, int steps, int seed, double threshold) {
+            this(input, target, outputDirectory, method, epsilon, steps, seed, threshold, null);
+        }
 
         public AttackRequest {
             if (target == null || target.isBlank()) {

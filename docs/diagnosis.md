@@ -51,9 +51,9 @@ latest diagnosis is `poisoned` gets the derived status `flagged` (see `database-
 
 Every image in the demo database was diagnosed through the CLI
 (`Cli diagnose <id>`) on 2026-11-29 with YOLOv8n and the thresholds above. Car, bicycle, bus and
-motorcycle are the attacks documented in `images/ATTACKS.md`, reproduced inside the app with the
+motorcycle are the attacks documented in `docs/attack_examples/ATTACKS.md`, reproduced inside the app with the
 same parameters (same PSNR/SSIM to 2 decimals). The dog attack (#9) was run live from the GUI with
-ε = 4 and 50 steps, so it is milder than the ε = 6 example in `images/`.
+ε = 4 and 50 steps, so it is milder than the ε = 6 example in `docs/attack_examples/`.
 
 | # | Type | Detector | Cluster | S1 | S2 | S3 ratio | S3 | Decision | Score |
 |---|---|---|---|---|---|---|---|---|---|

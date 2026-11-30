@@ -102,6 +102,10 @@ public class PythonWorker implements MlWorker {
         command.add(String.valueOf(request.seed()));
         command.add("--threshold");
         command.add(String.valueOf(request.threshold()));
+        if (request.reference() != null) {
+            command.add("--reference");
+            command.add(toRelativePath(request.reference()));
+        }
         return execute(command);
     }
 

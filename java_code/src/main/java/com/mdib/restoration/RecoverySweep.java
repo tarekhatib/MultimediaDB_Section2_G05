@@ -51,6 +51,10 @@ public final class RecoverySweep {
         for (int k : new int[] {3, 5, 7, 9}) {
             CANDIDATES.put("gaussian_k" + k, List.of(FilterStep.gaussian(k, 0)));
         }
+        // sigma study at a fixed 5x5 kernel (sigma 0 above = derived from the kernel, about 1.1 for k5)
+        for (double s : new double[] {0.5, 1.0, 1.5, 2.0}) {
+            CANDIDATES.put(String.format(Locale.ROOT, "gaussian_k5_s%.1f", s), List.of(FilterStep.gaussian(5, s)));
+        }
         for (int k : new int[] {3, 5, 7}) {
             CANDIDATES.put("median_k" + k, List.of(FilterStep.median(k)));
         }

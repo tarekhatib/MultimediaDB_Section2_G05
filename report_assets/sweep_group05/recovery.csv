@@ -1,0 +1,91 @@
+case,filter,steps_json,top_label,top_confidence,recovered,ssim_to_clean,psnr_to_clean
+01_car_pgd_eps4_potted_plant,clean,"[]",car,0.6675,true,1.0000,361.20
+01_car_pgd_eps4_potted_plant,poisoned,"[]",potted plant,0.9989,false,0.9762,40.02
+01_car_pgd_eps4_potted_plant,gaussian_k3,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":3,""sigma"":0.0}}]",potted plant,0.8243,false,0.8200,27.41
+01_car_pgd_eps4_potted_plant,gaussian_k5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.0}}]",car,0.8692,true,0.7310,25.63
+01_car_pgd_eps4_potted_plant,gaussian_k7,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":7,""sigma"":0.0}}]",car,0.9052,true,0.6420,24.30
+01_car_pgd_eps4_potted_plant,gaussian_k9,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":9,""sigma"":0.0}}]",car,0.9021,true,0.5926,23.64
+01_car_pgd_eps4_potted_plant,gaussian_k5_s0.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.5}}]",potted plant,0.9973,false,0.9500,33.27
+01_car_pgd_eps4_potted_plant,gaussian_k5_s1.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.0}}]",car,0.8499,true,0.7525,25.99
+01_car_pgd_eps4_potted_plant,gaussian_k5_s1.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.5}}]",car,0.8984,true,0.6551,24.51
+01_car_pgd_eps4_potted_plant,gaussian_k5_s2.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":2.0}}]",car,0.8942,true,0.6171,24.03
+01_car_pgd_eps4_potted_plant,median_k3,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":3}}]",car,0.5661,true,0.7356,26.00
+01_car_pgd_eps4_potted_plant,median_k5,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":5}}]",car,0.6965,true,0.5938,23.78
+01_car_pgd_eps4_potted_plant,median_k7,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":7}}]",car,0.8049,true,0.5190,22.77
+01_car_pgd_eps4_potted_plant,bilateral_d5,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":5,""sigmaColor"":50.0,""sigmaSpace"":50.0}}]",potted plant,0.7678,false,0.9099,33.89
+01_car_pgd_eps4_potted_plant,bilateral_d9,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":9,""sigmaColor"":75.0,""sigmaSpace"":75.0}}]",car,0.8819,true,0.7986,29.83
+01_car_pgd_eps4_potted_plant,jpeg_q90,"[{""operation"":""JPEG"",""parameters"":{""quality"":90}}]",potted plant,0.9719,false,0.9406,34.11
+01_car_pgd_eps4_potted_plant,jpeg_q75,"[{""operation"":""JPEG"",""parameters"":{""quality"":75}}]",(none),0.0000,false,0.8862,30.81
+01_car_pgd_eps4_potted_plant,jpeg_q50,"[{""operation"":""JPEG"",""parameters"":{""quality"":50}}]",car,0.7527,true,0.8319,28.54
+02_bicycle_pgd_eps2_umbrella,clean,"[]",bicycle,0.9198,true,1.0000,361.20
+02_bicycle_pgd_eps2_umbrella,poisoned,"[]",umbrella,0.9997,false,0.9880,43.81
+02_bicycle_pgd_eps2_umbrella,gaussian_k3,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":3,""sigma"":0.0}}]",bicycle,0.7735,true,0.9173,27.61
+02_bicycle_pgd_eps2_umbrella,gaussian_k5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.0}}]",bicycle,0.9321,true,0.8509,24.92
+02_bicycle_pgd_eps2_umbrella,gaussian_k7,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":7,""sigma"":0.0}}]",bicycle,0.9414,true,0.7628,22.81
+02_bicycle_pgd_eps2_umbrella,gaussian_k9,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":9,""sigma"":0.0}}]",bicycle,0.9164,true,0.7044,21.80
+02_bicycle_pgd_eps2_umbrella,gaussian_k5_s0.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.5}}]",umbrella,0.9989,false,0.9770,34.28
+02_bicycle_pgd_eps2_umbrella,gaussian_k5_s1.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.0}}]",bicycle,0.9199,true,0.8658,25.38
+02_bicycle_pgd_eps2_umbrella,gaussian_k5_s1.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.5}}]",bicycle,0.9451,true,0.7844,23.24
+02_bicycle_pgd_eps2_umbrella,gaussian_k5_s2.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":2.0}}]",bicycle,0.9415,true,0.7485,22.53
+02_bicycle_pgd_eps2_umbrella,median_k3,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":3}}]",bicycle,0.7942,true,0.8891,26.76
+02_bicycle_pgd_eps2_umbrella,median_k5,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":5}}]",bicycle,0.9431,true,0.7448,22.26
+02_bicycle_pgd_eps2_umbrella,median_k7,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":7}}]",bicycle,0.9279,true,0.6326,20.26
+02_bicycle_pgd_eps2_umbrella,bilateral_d5,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":5,""sigmaColor"":50.0,""sigmaSpace"":50.0}}]",bicycle,0.7803,true,0.9639,34.90
+02_bicycle_pgd_eps2_umbrella,bilateral_d9,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":9,""sigmaColor"":75.0,""sigmaSpace"":75.0}}]",bicycle,0.8478,true,0.8922,29.85
+02_bicycle_pgd_eps2_umbrella,jpeg_q90,"[{""operation"":""JPEG"",""parameters"":{""quality"":90}}]",umbrella,0.9704,false,0.9642,35.00
+02_bicycle_pgd_eps2_umbrella,jpeg_q75,"[{""operation"":""JPEG"",""parameters"":{""quality"":75}}]",bicycle,0.9294,true,0.9380,31.56
+02_bicycle_pgd_eps2_umbrella,jpeg_q50,"[{""operation"":""JPEG"",""parameters"":{""quality"":50}}]",bicycle,0.9656,true,0.9048,29.09
+03_bus_pgd_eps8_train,clean,"[]",bus,0.8601,true,1.0000,361.20
+03_bus_pgd_eps8_train,poisoned,"[]",train,0.9988,false,0.9430,34.29
+03_bus_pgd_eps8_train,gaussian_k3,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":3,""sigma"":0.0}}]",train,0.9871,false,0.8116,27.00
+03_bus_pgd_eps8_train,gaussian_k5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.0}}]",bus,0.6550,true,0.7211,25.21
+03_bus_pgd_eps8_train,gaussian_k7,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":7,""sigma"":0.0}}]",bus,0.8898,true,0.6253,23.80
+03_bus_pgd_eps8_train,gaussian_k9,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":9,""sigma"":0.0}}]",bus,0.8673,true,0.5699,23.08
+03_bus_pgd_eps8_train,gaussian_k5_s0.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.5}}]",train,0.9981,false,0.9300,31.96
+03_bus_pgd_eps8_train,gaussian_k5_s1.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.0}}]",train,0.7310,false,0.7430,25.57
+03_bus_pgd_eps8_train,gaussian_k5_s1.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.5}}]",bus,0.8966,true,0.6411,24.04
+03_bus_pgd_eps8_train,gaussian_k5_s2.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":2.0}}]",bus,0.8887,true,0.6004,23.52
+03_bus_pgd_eps8_train,median_k3,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":3}}]",train,0.9700,false,0.7301,25.64
+03_bus_pgd_eps8_train,median_k5,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":5}}]",bus,0.8868,true,0.5822,23.45
+03_bus_pgd_eps8_train,median_k7,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":7}}]",bus,0.8914,true,0.4963,22.32
+03_bus_pgd_eps8_train,bilateral_d5,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":5,""sigmaColor"":50.0,""sigmaSpace"":50.0}}]",train,0.9675,false,0.9068,32.41
+03_bus_pgd_eps8_train,bilateral_d9,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":9,""sigmaColor"":75.0,""sigmaSpace"":75.0}}]",bus,0.9106,true,0.8007,28.98
+03_bus_pgd_eps8_train,jpeg_q90,"[{""operation"":""JPEG"",""parameters"":{""quality"":90}}]",train,0.9961,false,0.9308,32.71
+03_bus_pgd_eps8_train,jpeg_q75,"[{""operation"":""JPEG"",""parameters"":{""quality"":75}}]",train,0.9614,false,0.8871,29.91
+03_bus_pgd_eps8_train,jpeg_q50,"[{""operation"":""JPEG"",""parameters"":{""quality"":50}}]",bus,0.8451,true,0.8345,27.86
+04_dog_pgd_eps6_teddy_bear,clean,"[]",dog,0.8301,true,1.0000,361.20
+04_dog_pgd_eps6_teddy_bear,poisoned,"[]",teddy bear,0.8707,false,0.9206,37.36
+04_dog_pgd_eps6_teddy_bear,gaussian_k3,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":3,""sigma"":0.0}}]",teddy bear,0.4822,false,0.9289,32.83
+04_dog_pgd_eps6_teddy_bear,gaussian_k5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.0}}]",dog,0.5579,true,0.9049,31.15
+04_dog_pgd_eps6_teddy_bear,gaussian_k7,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":7,""sigma"":0.0}}]",dog,0.7517,true,0.8717,29.78
+04_dog_pgd_eps6_teddy_bear,gaussian_k9,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":9,""sigma"":0.0}}]",dog,0.8398,true,0.8493,29.06
+04_dog_pgd_eps6_teddy_bear,gaussian_k5_s0.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.5}}]",teddy bear,0.8972,false,0.9449,36.85
+04_dog_pgd_eps6_teddy_bear,gaussian_k5_s1.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.0}}]",dog,0.4916,false,0.9113,31.50
+04_dog_pgd_eps6_teddy_bear,gaussian_k5_s1.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.5}}]",dog,0.6845,true,0.8784,30.02
+04_dog_pgd_eps6_teddy_bear,gaussian_k5_s2.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":2.0}}]",dog,0.7393,true,0.8637,29.53
+04_dog_pgd_eps6_teddy_bear,median_k3,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":3}}]",sheep,0.2710,false,0.8972,31.11
+04_dog_pgd_eps6_teddy_bear,median_k5,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":5}}]",dog,0.7567,true,0.8458,29.04
+04_dog_pgd_eps6_teddy_bear,median_k7,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":7}}]",dog,0.8848,true,0.8061,28.02
+04_dog_pgd_eps6_teddy_bear,bilateral_d5,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":5,""sigmaColor"":50.0,""sigmaSpace"":50.0}}]",dog,0.6196,true,0.9563,37.08
+04_dog_pgd_eps6_teddy_bear,bilateral_d9,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":9,""sigmaColor"":75.0,""sigmaSpace"":75.0}}]",dog,0.8333,true,0.9055,32.83
+04_dog_pgd_eps6_teddy_bear,jpeg_q90,"[{""operation"":""JPEG"",""parameters"":{""quality"":90}}]",teddy bear,0.8749,false,0.9222,35.99
+04_dog_pgd_eps6_teddy_bear,jpeg_q75,"[{""operation"":""JPEG"",""parameters"":{""quality"":75}}]",(none),0.0000,false,0.9116,33.96
+04_dog_pgd_eps6_teddy_bear,jpeg_q50,"[{""operation"":""JPEG"",""parameters"":{""quality"":50}}]",dog,0.4631,false,0.8978,32.14
+05_motorcycle_pgd_eps3_horse,clean,"[]",motorcycle,0.8670,true,1.0000,361.20
+05_motorcycle_pgd_eps3_horse,poisoned,"[]",horse,0.9999,false,0.9834,40.92
+05_motorcycle_pgd_eps3_horse,gaussian_k3,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":3,""sigma"":0.0}}]",horse,0.8228,false,0.8567,26.28
+05_motorcycle_pgd_eps3_horse,gaussian_k5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.0}}]",motorcycle,0.9119,true,0.7675,24.20
+05_motorcycle_pgd_eps3_horse,gaussian_k7,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":7,""sigma"":0.0}}]",motorcycle,0.8880,true,0.6642,22.63
+05_motorcycle_pgd_eps3_horse,gaussian_k9,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":9,""sigma"":0.0}}]",motorcycle,0.8766,true,0.6011,21.85
+05_motorcycle_pgd_eps3_horse,gaussian_k5_s0.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":0.5}}]",horse,0.9996,false,0.9604,32.39
+05_motorcycle_pgd_eps3_horse,gaussian_k5_s1.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.0}}]",motorcycle,0.9150,true,0.7873,24.58
+05_motorcycle_pgd_eps3_horse,gaussian_k5_s1.5,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":1.5}}]",motorcycle,0.8906,true,0.6874,22.93
+05_motorcycle_pgd_eps3_horse,gaussian_k5_s2.0,"[{""operation"":""GAUSSIAN"",""parameters"":{""ksize"":5,""sigma"":2.0}}]",motorcycle,0.8855,true,0.6466,22.39
+05_motorcycle_pgd_eps3_horse,median_k3,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":3}}]",motorcycle,0.8042,true,0.8006,25.17
+05_motorcycle_pgd_eps3_horse,median_k5,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":5}}]",motorcycle,0.8796,true,0.6324,22.32
+05_motorcycle_pgd_eps3_horse,median_k7,"[{""operation"":""MEDIAN"",""parameters"":{""ksize"":7}}]",motorcycle,0.8814,true,0.5271,21.06
+05_motorcycle_pgd_eps3_horse,bilateral_d5,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":5,""sigmaColor"":50.0,""sigmaSpace"":50.0}}]",horse,0.8243,false,0.9196,33.90
+05_motorcycle_pgd_eps3_horse,bilateral_d9,"[{""operation"":""BILATERAL"",""parameters"":{""diameter"":9,""sigmaColor"":75.0,""sigmaSpace"":75.0}}]",motorcycle,0.8543,true,0.8091,29.77
+05_motorcycle_pgd_eps3_horse,jpeg_q90,"[{""operation"":""JPEG"",""parameters"":{""quality"":90}}]",horse,0.9923,false,0.9597,35.97
+05_motorcycle_pgd_eps3_horse,jpeg_q75,"[{""operation"":""JPEG"",""parameters"":{""quality"":75}}]",motorcycle,0.8830,true,0.9189,32.00
+05_motorcycle_pgd_eps3_horse,jpeg_q50,"[{""operation"":""JPEG"",""parameters"":{""quality"":50}}]",motorcycle,0.8772,true,0.8728,29.28

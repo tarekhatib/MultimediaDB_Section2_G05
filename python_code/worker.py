@@ -25,7 +25,8 @@ def run_attack_command(args):
     with contextlib.redirect_stdout(sys.stderr):
         result = run_attack(args.input, args.target, args.out_dir, eps=args.epsilon,
                             steps=args.steps, seed=args.seed, threshold=args.threshold,
-                            method=args.method)
+                            method=args.method, reference_path=args.reference,
+                            ref_weight=args.ref_weight)
     return {"success": True, "input": args.input, "model": MODEL_NAME,
             **result, "error": None}
 
@@ -55,6 +56,10 @@ def main():
     p_attack.add_argument("--seed", type=int, default=0)
     p_attack.add_argument("--threshold", type=float, default=0.5)
     p_attack.add_argument("--method", choices=["pgd", "fgsm"], default="pgd")
+    p_attack.add_argument("--reference", default=None,
+                          help="reference image containing the target; guides the attack in feature space")
+    p_attack.add_argument("--ref-weight", type=float, default=1.0,
+                          help="weight of the reference feature-matching term (0 = label only)")
 
     sub.add_parser("labels", help="list the detector's class names (valid targets)")
 

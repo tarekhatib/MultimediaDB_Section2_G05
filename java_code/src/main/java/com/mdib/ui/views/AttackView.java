@@ -169,7 +169,7 @@ public final class AttackView implements View {
             List<ImageSummary> candidates = rows.stream().filter(r -> src == null || r.id() != src).toList();
             if (candidates.isEmpty()) {
                 referenceNote.setText("No clean image in the library contains '" + t + "'. Import a photo of a " + t
-                        + " to use as reference, or attack without one (the attack is label-guided).");
+                        + " to use as reference, or attack without one (label-only attack).");
                 return;
             }
             referenceNote.setText(candidates.size() + " candidate reference" + (candidates.size() == 1 ? "" : "s")
@@ -182,7 +182,7 @@ public final class AttackView implements View {
                     references.getChildren().forEach(n -> n.getStyleClass().remove("selected"));
                     card.getStyleClass().add("selected");
                     referenceId = r.id();
-                    referenceNote.setText("Reference #" + r.id() + " selected; it is stored with the attack record.");
+                    referenceNote.setText("Reference #" + r.id() + " selected; it guides the attack and is stored with the attack record.");
                 });
                 references.getChildren().add(card);
             }
@@ -262,7 +262,12 @@ public final class AttackView implements View {
                     {"PSNR / SSIM (clean vs poisoned)", String.format(Locale.ROOT, "%.2f dB · %.4f", r.path("psnr").asDouble(),
                             r.path("ssim").asDouble())},
                     {"Success threshold", Ui.fmt(r.path("success_threshold").asDouble(), 2)},
-                    {"Reference image", ref != null ? "#" + ref + " (recorded; the worker attack is label-guided)" : "none selected"},
+                    {"Reference guide", r.path("guide").isObject()
+                            ? String.format(Locale.ROOT, "#%d · feature cosine %.4f → %.4f (λ = %s, %s)", ref,
+                                    r.path("guide").path("cos_to_reference_before").asDouble(),
+                                    r.path("guide").path("cos_to_reference_after").asDouble(),
+                                    r.path("guide").path("ref_weight").asText(), r.path("guide").path("feature_layer").asText())
+                            : (ref != null ? "#" + ref + " (not used by the worker)" : "none: label-only attack")},
                     {"Versions", r.path("versions").toString()},
                     {"Timestamp (UTC)", r.path("timestamp").asText()},
             });
