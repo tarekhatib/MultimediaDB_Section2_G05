@@ -96,6 +96,8 @@ class WorkflowTest {
 
         AttackOutcome a = wb.attack.attack(car, "dog", "pgd", 4, 10, 0, 0.5, other);
         assertTrue(a.attackSucceeded());
+        assertEquals(wb.paths().resolve(wb.images.findById(other).orElseThrow().filePath()),
+                worker.lastAttack.reference(), "the selected reference image is sent to the worker as the guide");
         ImageRecord poisoned = wb.images.findById(a.poisonedImageId()).orElseThrow();
         ImageRecord clean = wb.images.findById(a.cleanImageId()).orElseThrow();
         assertEquals("poisoned", poisoned.imageType());
@@ -111,6 +113,9 @@ class WorkflowTest {
         assertThrows(IllegalArgumentException.class,
                 () -> wb.attack.attack(poisoned.id(), "horse", "pgd", 4, 5, 0, 0.5, null),
                 "a poisoned image cannot be attacked again");
+        assertThrows(IllegalArgumentException.class,
+                () -> wb.attack.attack(other, "dog", "pgd", 4, 5, 0, 0.5, poisoned.id()),
+                "a poisoned image cannot be the reference guide");
 
         // Diagnosis: the detector says dog, its clean near-duplicate says car, and blurring flips it back.
         worker.blurFlips.add(poisoned.id());
@@ -138,6 +143,7 @@ class WorkflowTest {
 
         // A second attack on the same source reuses the identical 640x640 clean copy.
         AttackOutcome b = wb.attack.attack(car, "horse", "fgsm", 4, 1, 1, 0.5, null);
+        assertNull(worker.lastAttack.reference(), "no reference: label-only attack");
         assertEquals(a.cleanImageId(), b.cleanImageId());
     }
 
@@ -151,5 +157,13 @@ class WorkflowTest {
         assertEquals(b, hits.get(0).image().id());
         assertTrue(hits.get(0).similarity() > hits.get(1).similarity());
         assertEquals(3, wb.retrieval.queryByLabel("car", false).size());
+    }
+
+    @Test
+    void bilateralD9IsTheDefaultRestorationPreset() {
+        var first = RestorationService.PRESETS.entrySet().iterator().next();
+        assertTrue(first.getKey().startsWith("Bilateral d9"), first.getKey());
+        assertEquals(List.of(FilterStep.bilateral(9, 75, 75)), first.getValue());
+        assertTrue(RestorationService.PRESETS.containsValue(List.of(FilterStep.median(5))), "median 5x5 is still offered");
     }
 }

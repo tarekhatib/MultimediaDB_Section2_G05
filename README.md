@@ -11,7 +11,7 @@ A Java 21 / JavaFX desktop application that:
 2. **diagnoses** whether an image is adversarially poisoned from three signals (CBIR cluster vs
    detector, stability under blur, high-frequency energy);
 3. **poisons** a clean image with a bounded, targeted PGD/FGSM attack toward a label you choose,
-   using a reference image found by text search;
+   guided by a reference image found by text search (its object features are part of the loss);
 4. **restores** a poisoned image with an OpenCV filter chain and checks that the original label
    comes back;
 5. keeps every version, detection, attack, filter step and diagnosis in **SQLite** with its
@@ -72,12 +72,14 @@ cd java_code
 Suggested first session:
 1. **Ingest**: *Import images*, select the five photos in `images/` (car, bicycle, bus, dog,
    motorcycle).
-2. **Poison** (3b): pick the car, type the target `potted plant`, *Search references*, choose one,
-   ε = 4, *Run attack*. The clean, poisoned and ×20 difference images appear with PSNR/SSIM.
+2. **Poison** (3b): pick the car, type the target `bus`, *Search references*, choose the bus photo
+   as the target guide, ε = 4, *Run attack*. The clean, poisoned and ×20 difference images appear with PSNR/SSIM.
 3. **Diagnose** (2): pick the new poisoned image, *Run diagnosis*: 3 of 3 signals fire, decision
    *poisoned*. Do the same on the original car: *clean*.
-4. **Restore** (3a): pick the poisoned image, keep *Median 5x5*, *Run restoration*: the detector
-   says *car* again; the filter log and metrics are stored.
+4. **Restore** (3a): pick the poisoned image, keep the default *Bilateral d9*, *Run restoration*,
+   and read the label after. A label-only attack comes back to *car*; the reference-guided one
+   resisted bilateral d9 in our run and needs *Median 5x5 (conservative)*. The filter log and metrics
+   are stored either way.
 5. **Audit** (4) and **Visual search**: read every record; query by example image or by label.
    The filmstrip at the bottom always shows the lineage of the selected image.
 

@@ -23,7 +23,7 @@ import java.util.Locale;
  *   search-text &lt;label&gt;           query-by-text over detected labels
  *   search-image &lt;id&gt; [k]         query-by-image (HSV histogram intersection)
  *   attack &lt;id&gt; &lt;target&gt; [method eps steps seed refId]
- *   restore &lt;id&gt; [preset-index]   restoration with a preset pipeline (0 = median 5x5)
+ *   restore &lt;id&gt; [preset-index]   restoration with a preset pipeline (0 = bilateral d9, the default; 1 = median 5x5)
  *   lineage &lt;id&gt;                  ancestry and descendants
  * </pre>
  */

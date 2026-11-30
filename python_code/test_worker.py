@@ -63,6 +63,61 @@ class WorkerContract(unittest.TestCase):
             for path in out["images"].values():
                 self.assertTrue((ROOT / path).exists() or Path(path).exists())
 
+    def test_reference_without_the_target_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            code, out = run_worker("attack", "--input", str(CAR), "--target", "person",
+                                   "--reference", make_gray_image(d), "--out-dir", d)
+        self.assertEqual(code, 1)
+        self.assertIn("does not contain", out["error"])
+
+    @unittest.skipUnless(CAR.exists(), "images/car.jpg is not in the repo")
+    def test_the_reference_image_guides_the_attack(self):
+        """Same image, same target, two different references -> two different attacks,
+        each pulled toward its own reference in the detector's feature space."""
+        import ultralytics
+        assets = Path(ultralytics.__file__).parent / "assets"
+        refs = {"bus": str(assets / "bus.jpg"), "zidane": str(assets / "zidane.jpg")}   # public samples with people
+        results = {}
+        with tempfile.TemporaryDirectory() as d:
+            for name, ref in refs.items():
+                out_dir = str(Path(d) / name)
+                code, out = run_worker("attack", "--input", str(CAR), "--target", "person",
+                                       "--epsilon", "4", "--reference", ref, "--out-dir", out_dir)
+                self.assertEqual(code, 0, out.get("error"))
+                self.assertTrue(out["attack_success"])
+                self.assertLessEqual(out["linf"], 4)
+                self.assertEqual(out["attack"], "pgd_targeted_reference_guided")
+                g = out["guide"]
+                self.assertGreater(g["cos_to_reference_after"], g["cos_to_reference_before"])
+                results[name] = cv2.imread(out["images"]["poisoned"]).astype(int)
+            self.assertGreater(np.abs(results["bus"] - results["zidane"]).max(), 0)
+
+            # cross-check in feature space: each result is closer to its own reference
+            # (run from the repo root, where the worker keeps yolov8n.pt)
+            import os
+            self.addCleanup(os.chdir, os.getcwd())
+            os.chdir(ROOT)
+            sys.path.insert(0, str(ROOT / "python_code"))
+            import torch
+            import attack as A
+            net, _ = A._get_net()
+            f_ref = {k: A.reference_features(v, "person")[0] for k, v in refs.items()}
+            x0, _ = A._load_640(str(CAR))
+            with torch.no_grad():
+                p0 = A._predict(net, x0)
+                s = p0[4:]
+                cx, cy, bw, bh = p0[:4, int(s[int(s.max(1).values.argmax())].argmax())].tolist()
+                box = [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2]
+                cos = {}
+                for name, img in results.items():
+                    rgb = cv2.cvtColor(img.astype(np.uint8), cv2.COLOR_BGR2RGB)
+                    A._predict(net, torch.from_numpy(rgb).permute(2, 0, 1).float().unsqueeze(0) / 255)
+                    f = A._region_mean(A._feats["p4"], box)
+                    cos[name] = {k: float(torch.nn.functional.cosine_similarity(f, v, dim=0))
+                                 for k, v in f_ref.items()}
+            self.assertGreater(cos["bus"]["bus"], cos["zidane"]["bus"])
+            self.assertGreater(cos["zidane"]["zidane"], cos["bus"]["zidane"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

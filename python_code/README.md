@@ -34,14 +34,15 @@ Targeted L-infinity attack on the raw YOLOv8n network. The loss is a binary cros
 
 - `--method pgd` (default): `--steps` steps of size epsilon/8.
 - `--method fgsm`: the one-step special case, a single step of size epsilon. It is kept for comparison. On the test image it did not reach the target at any tested epsilon (1, 2, 4, 8).
+- `--reference <image>`: the target guide. The worker finds the target object in the reference (YOLOv8n's best box with the target label), mean-pools the detector's P4 features (`model.18`) over it, and adds `ref_weight * (1 - cos(f_src, f_ref))` to the loss, where `f_src` is the source object's pooled P4 features. `--ref-weight` (default 1.0) sets λ; 0 gives the label-only attack. See `docs/decisions.md`, D1.
 
 ## Limits
 
 - The target must be one of the 80 COCO labels (`tree` is not one).
 - Images are resized to 640x640, so the saved `*_clean640.png` is the parent of the poisoned image.
-- Targeting is by label only; a reference image does not steer the attack yet.
-- Results are reproducible for the same command and environment. The seed is logged but does not change the result, because the attack starts from the clean image.
-- Evaluated so far on one image.
+- The reference guides the attack in the detector's feature space, not in pixels: the poisoned image does not look like the reference. A reference without a target detection is rejected.
+- Results are reproducible for the same command, reference and environment. The seed is logged but does not change the result, because the attack starts from the clean image.
+- Evaluated on the five source images in `images/` (label-only, `images/ATTACKS.md`) and on one car image with two references (`test_worker.py`) plus one in-app guided run.
 
 ## Tests
 

@@ -19,8 +19,9 @@ import java.time.format.DateTimeFormatter;
  * Step 3.b (poison a clean image). Runs Ayoub's targeted attack through the worker and stores
  * the full lineage: {@code source -> resized (worker's 640x640 clean) -> poisoned}, the
  * poisoned image's detections, and one {@code attacks} row with every parameter and metric.
- * The reference image the user selected is recorded as {@code reference_image_id}; the
- * current worker targets by label only (see python_code/README.md, Limits).
+ * The reference image the user selected is recorded as {@code reference_image_id} and passed
+ * to the worker as the target guide: its target object's YOLOv8n features become part of the
+ * attack loss (docs/decisions.md, D1).
  */
 public class AttackService {
 
@@ -58,15 +59,22 @@ public class AttackService {
         if ("poisoned".equals(source.imageType())) {
             throw new IllegalArgumentException("Image #" + sourceImageId + " is already poisoned; attack a clean image.");
         }
-        if (referenceImageId != null && images.findById(referenceImageId).isEmpty()) {
-            throw new IllegalArgumentException("Reference image #" + referenceImageId + " does not exist");
+        Path reference = null;
+        if (referenceImageId != null) {
+            ImageRecord ref = images.findById(referenceImageId).orElseThrow(
+                    () -> new IllegalArgumentException("Reference image #" + referenceImageId + " does not exist"));
+            if ("poisoned".equals(ref.imageType())) {
+                throw new IllegalArgumentException("Reference image #" + referenceImageId
+                        + " is poisoned; choose a clean image that shows the target.");
+            }
+            reference = paths.resolve(ref.filePath());
         }
         String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
         Path outDir = paths.attacksDir().resolve(stamp + "_img" + sourceImageId);
         Files.createDirectories(outDir);
 
         AttackRequest request = new AttackRequest(paths.resolve(source.filePath()), target.trim(), outDir, method,
-                epsilon, steps, seed, threshold);
+                epsilon, steps, seed, threshold, reference);
         JsonNode result = worker.attack(request);
 
         JsonNode imgs = result.path("images");

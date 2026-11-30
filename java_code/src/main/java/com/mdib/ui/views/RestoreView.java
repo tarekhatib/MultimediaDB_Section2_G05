@@ -99,8 +99,9 @@ public final class RestoreView implements View {
         sourceCard.setMinWidth(340);
         sourceCard.setMaxWidth(340);
         VBox pipelineCard = Ui.card(Ui.label("2 · Filter pipeline (applied in order)", "section-title"),
-                Ui.wrapped("Median 5×5 is the measured operating point: it recovered 6/6 poisoned images and kept both clean "
-                        + "images in the team's sweep. Contour pipelines (Sobel/Laplacian → Otsu → closing → opening) output "
+                Ui.wrapped("Bilateral d9 is the default: on the group's five attacked images it recovered 5/5, kept 5/5 "
+                        + "clean images and stayed closest to the clean image (SSIM 0.84, median 5×5: 0.68). Median 5×5 "
+                        + "is the conservative choice: it never flipped a clean image in either study. Contour pipelines (Sobel/Laplacian → Otsu → closing → opening) output "
                         + "the object silhouette mask.", "muted", "small"),
                 preset, stepList, editRow, Ui.label("Add a step", "metric-name"), addRow, paramHint,
                 Ui.button("Run restoration", "btn-success", this::runRestore));

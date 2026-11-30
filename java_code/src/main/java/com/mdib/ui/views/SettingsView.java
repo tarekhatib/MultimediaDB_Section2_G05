@@ -39,10 +39,10 @@ public final class SettingsView implements View {
                 "1. Image library → Import: images are copied, YOLOv8n runs and the HSV histogram is indexed.",
                 "2. Diagnose: three signals (CBIR cluster vs detector, blur stability, high-frequency energy). Two or more "
                         + "fired signals flag the image as poisoned.",
-                "3a. If poisoned → Restore: choose a pipeline (median 5×5 is the measured operating point), compare "
+                "3a. If poisoned → Restore: choose a pipeline (bilateral d9 is the default; median 5×5 is the conservative option), compare "
                         + "labels and SSIM before/after; the restored image and filter log are stored.",
-                "3b. If clean → Poison: type a target label, search reference images by text, pick one, run PGD (or FGSM) "
-                        + "with ε in 2–8/255.",
+                "3b. If clean → Poison: type a target label, search reference images by text, pick one as the target guide, run PGD "
+                        + "(or FGSM) with ε in 2–8/255.",
                 "4. Audit log and Library: filter by status (clean / poisoned / restored / flagged), follow lineage, read "
                         + "attack and filter logs.",
                 "Visual search: query by image (histogram intersection) or by detected label.",

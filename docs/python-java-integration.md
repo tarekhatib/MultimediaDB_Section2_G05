@@ -34,14 +34,19 @@ python python_code/worker.py detect --input <image> [--conf 0.25]
 ```
 python python_code/worker.py attack --input <image> --target "<label>" --out-dir <dir>
        [--epsilon 4] [--steps 50] [--seed 0] [--threshold 0.5] [--method pgd|fgsm]
+       [--reference <image> [--ref-weight 1.0]]
 ```
+`--reference` is the clean image the user chose as the target guide. It must contain a detection
+of the target label. The loss then gets a term `λ·(1 − cos)` that pulls the source object's
+YOLOv8n P4 features toward the reference object's (λ = `--ref-weight`; `docs/decisions.md`, D1).
 `--epsilon` is in /255 units (L∞ bound). The worker resizes to 640×640, runs the targeted attack
 on the YOLO class scores, writes three PNGs into `--out-dir`, then re-detects the **saved** PNG to
 check success. Key output fields:
 
 | Field | Meaning |
 |---|---|
-| `attack` | `pgd_targeted` or `fgsm_targeted` |
+| `attack` | `pgd_targeted` / `fgsm_targeted`, or `…_reference_guided` when `--reference` is given |
+| `guide` | `null`, or `reference`, `reference_bbox` (pixels of the reference file), `reference_confidence`, `ref_weight`, `feature_layer`, `source_bbox_640`, `cos_to_reference_before`, `cos_to_reference_after` |
 | `original_label`, `target_label` | top label before, requested label |
 | `method`, `eps`, `steps`, `seed`, `candidates_attacked` | parameters actually used |
 | `success_threshold`, `attack_success` | success = target is the top detection with confidence ≥ threshold |
@@ -52,7 +57,8 @@ check success. Key output fields:
 
 Java (`AttackService`) stores the clean copy as a `resized` image (child of the original), the
 poisoned PNG as a `poisoned` image (child of the resized one), detections for both, and an
-`attacks` row whose `parameters_json` is the worker's whole JSON plus the chosen reference image id.
+`attacks` row whose `parameters_json` is the worker's whole JSON and whose `reference_image_id` is
+the chosen reference. `PythonWorker` passes the reference's file as `--reference`.
 
 ### labels
 ```
@@ -67,13 +73,14 @@ On any exception the worker prints `worker error: …` to stderr and
 Library chatter during an attack is redirected to stderr so stdout stays one JSON document.
 
 ## Differences from the first proposal
-- `--reference` was proposed but the worker does not take it. The reference image chosen by text
-  search is recorded in `attacks.reference_image_id`, but it does not steer the optimisation
-  (see `team-audit.md`).
-- Added `--out-dir`, `--steps`, `--threshold`, `--method` and the `labels` command.
+- Added `--out-dir`, `--steps`, `--threshold`, `--method`, `--ref-weight` and the `labels` command.
+- `--reference`, in the first proposal, was implemented on 2026-11-29 as a feature-matching guide
+  (`docs/decisions.md`, D1).
 
 ## Tests
-- `python_code/test_worker.py` (4 tests): missing file fails cleanly, detect contract fields,
-  unknown target label rejected, a real car attack succeeds within the ε bound.
+- `python_code/test_worker.py` (6 tests): missing file fails cleanly, detect contract fields,
+  unknown target label rejected, a real car attack succeeds within the ε bound, a reference without
+  the target is rejected, and two different references give two different attacks, each closer
+  in feature space to its own reference.
 - `PythonWorkerTest` (Java, 5 tests, runs the real worker): missing-image error, JSON parsing,
   real car detection, real targeted attack, label list (80 classes).

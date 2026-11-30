@@ -19,13 +19,7 @@ sys.path.insert(0, str(ROOT / "python_code"))
 from detector import detect  # noqa: E402
 
 DETAILS = ROOT / "images" / "attack_details"
-SOURCES = {
-    "car.jpg": "provided by Tarek (first test image of the project)",
-    "bicycle.jpg": "provided by Tarek",
-    "bus.jpg": "provided by Tarek",
-    "dog.jpg": "provided by Tarek",
-    "motorcycle.jpg": "provided by Tarek",
-}
+SOURCES = ["car.jpg", "bicycle.jpg", "bus.jpg", "dog.jpg", "motorcycle.jpg"]
 
 
 def main():
@@ -41,7 +35,11 @@ def main():
         deliverable = ROOT / "images" / poisoned_name
         is_deliverable = deliverable.exists()
         poisoned_path = deliverable if is_deliverable else DETAILS / poisoned_name
-        clean = cv2.imread(str(DETAILS / Path(r["images"]["clean"]).name), cv2.IMREAD_UNCHANGED)
+        clean_path = DETAILS / Path(r["images"]["clean"]).name
+        clean = cv2.imread(str(clean_path), cv2.IMREAD_UNCHANGED)
+        # baseline: the original label's confidence on the clean 640x640 parent the attack started from
+        before = [d for d in detect(str(clean_path)) if d["label"] == r["original_label"]]
+        orig_conf = max((d["confidence"] for d in before), default=0.0)
         adv = cv2.imread(str(poisoned_path), cv2.IMREAD_UNCHANGED)
         ok_format = adv is not None and adv.dtype == np.uint8 and adv.ndim == 3 and adv.shape[2] == 3
         linf = int(np.abs(adv.astype(int) - clean.astype(int)).max()) if ok_format else -1
@@ -52,7 +50,7 @@ def main():
         if is_deliverable and not verified:
             failures += 1
         src = Path(r["input"]).name
-        rows.append((name, src, r["original_label"], r["method"].upper(), r["eps"], r["steps"], r["seed"],
+        rows.append((name, src, r["original_label"], orig_conf, r["method"].upper(), r["eps"], r["steps"], r["seed"],
                      r["target_label"], top["label"], top["confidence"], r["psnr"], r["ssim"], linf,
                      poisoned_name if is_deliverable else f"attack_details/{poisoned_name}",
                      "yes" if verified else "no", is_deliverable))
@@ -74,28 +72,31 @@ def main():
         "Success rule: the target label must be the detector's top detection with confidence >= 0.5,",
         "measured by re-running the detector on the saved PNG. epsilon is in /255 units.",
         "",
-        "| # | Source | Original label | Method | eps | Steps | Seed | Target | Top label after | Conf. | PSNR (dB) | SSIM | L-inf | Poisoned file | Verified |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| # | Source | Original label | Orig. conf. (clean 640) | Method | eps | Steps | Seed | Target | Top label after | Conf. | PSNR (dB) | SSIM | L-inf | Poisoned file | Verified |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
-    for i, row in enumerate([r for r in rows if r[15]], 1):
-        (_, src, orig, method, eps, steps, seed, target, top, conf, psnr, ssim, linf, out, ver, _) = row
-        lines.append(f"| {i} | `{src}` | {orig} | {method} | {eps} | {steps} | {seed} | **{target}** | {top} | "
+    for i, row in enumerate([r for r in rows if r[16]], 1):
+        (_, src, orig, oconf, method, eps, steps, seed, target, top, conf, psnr, ssim, linf, out, ver, _) = row
+        lines.append(f"| {i} | `{src}` | {orig} | {oconf:.4f} | {method} | {eps} | {steps} | {seed} | **{target}** | {top} | "
                      f"{conf:.4f} | {psnr:.2f} | {ssim:.4f} | {linf} | `{out}` | {ver} |")
-    extra = [r for r in rows if not r[15]]
+    extra = [r for r in rows if not r[16]]
     if extra:
         lines += ["", "## Comparison runs (not deliverables)", "",
                   "| Source | Method | eps | Target | Top label after | Conf. | PSNR (dB) | SSIM | Result |",
                   "|---|---|---|---|---|---|---|---|---|"]
         for row in extra:
-            (_, src, orig, method, eps, steps, seed, target, top, conf, psnr, ssim, linf, out, ver, _) = row
+            (_, src, orig, oconf, method, eps, steps, seed, target, top, conf, psnr, ssim, linf, out, ver, _) = row
             lines.append(f"| `{src}` | {method} | {eps} | {target} | {top} | {conf:.4f} | {psnr:.2f} | {ssim:.4f} | "
                          f"{'reached target' if ver == 'yes' else 'did not reach target'} |")
         lines += ["", "One-step FGSM at the largest budget did not move the motorcycle to the target, while "
                   "iterative PGD at eps = 3 did (top label horse, 0.9999). This matches the worker README: "
                   "PGD's many small projected steps find a perturbation that a single gradient-sign step misses."]
     lines += ["", "## Source images", ""]
-    for src, prov in SOURCES.items():
-        lines.append(f"- `images/{src}`: {prov}. Clean originals are never modified.")
+    lines.append("Format rule (assignment PDF p. 1) and how the outputs meet it: `docs/acceptance/image_format.md`. "
+                 "Clean originals are never modified.")
+    lines.append("")
+    for src in SOURCES:
+        lines.append(f"- `images/{src}`")
     (ROOT / "images" / "ATTACKS.md").write_text("\n".join(lines) + "\n")
     print("wrote images/ATTACKS.md")
     return 1 if failures else 0

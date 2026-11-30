@@ -1,5 +1,15 @@
 # Team responsibility audit (2026-11-29)
 
+> **Ownership change (2026-11-29):** Tarek has taken over 100% of the remaining work, including the
+> scopes first assigned to Ayoub and Shokor. Their delivered code is kept and credited below. Every
+> "Follow-up for Ayoub/Shokor" item is now Tarek's and is tracked, with its action, in
+> `docs/acceptance/completion_matrix.json` (verified by `./BAKSHEESH.sh`).
+>
+> **Later the same day (Tarek):** the reference image now guides the attack (feature-matching term
+> added to Ayoub's `attack.py`, `--reference`; `docs/decisions.md` D1), and the app's default
+> restoration preset is bilateral d9 instead of Shokor's median 5×5, which stays available
+> (`docs/decisions.md` D3). The rows below describe the state before these changes.
+
 Prepared for Tarek before submission. Sources: `git log main`, GitHub PRs #1–#5, the code and tests
 on `main`, the teammates' own docs, and re-running their code inside the integrated application.
 A merged PR was **not** taken as proof that work is done: each item below was checked against code,

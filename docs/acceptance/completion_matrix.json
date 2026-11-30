@@ -1,0 +1,676 @@
+{
+  "audited_on": "2026-11-29",
+  "audited_by": "Claude Code (assistant) for Tarek; statuses other than 'done' need Tarek's action",
+  "rules": "A row is 'done' only with existing evidence files. Deliverables and manual sign-offs are verified by BAKSHEESH.sh itself, not by the status written here.",
+  "assignment_source": [
+    {
+      "title": "MDIP Project 26_27 (Jihad AL AKL), 6 pages",
+      "location": "outside repository: <course folder>/MDIP_2026_2027_project.pdf",
+      "sha256": "d2bc095c0375715cf5a14378ae14abbcce81273924317338387c210205d4c25b",
+      "sections_used": [
+        "Scope and Constraints",
+        "Part 1",
+        "Part 2",
+        "Part 3",
+        "Bonus",
+        "Deliverables",
+        "Grading",
+        "Academic Integrity"
+      ]
+    },
+    {
+      "title": "Image-format requirement",
+      "location": "MDIP_2026_2027_project.pdf p.1, Scope and Constraints (8-bit unsigned RGB in [0,255], no clipping artifacts, no visible saturation)",
+      "note": "Authoritative and only source for image format (Tarek, 2026-11-30: no other instructor message exists). No extra format requirements are assumed."
+    }
+  ],
+  "structure": {
+    "verified": true,
+    "basis": "PDF 'Deliverables': repository with README, dependency list, clear run instructions; Tarek's brief: images/ with five examples",
+    "required_paths": [
+      {
+        "path": "README.md",
+        "purpose": "README with run instructions",
+        "owner": "Tarek"
+      },
+      {
+        "path": "python_code/requirements.txt",
+        "purpose": "Python dependency list",
+        "owner": "Tarek"
+      },
+      {
+        "path": "java_code/pom.xml",
+        "purpose": "Java dependency list",
+        "owner": "Tarek"
+      },
+      {
+        "path": "java_code/mvnw",
+        "purpose": "build without installing Maven",
+        "owner": "Tarek"
+      },
+      {
+        "path": "python_code/worker.py",
+        "purpose": "detector/attack worker",
+        "owner": "Tarek"
+      },
+      {
+        "path": "images",
+        "purpose": "five source images and attacked outputs",
+        "owner": "Tarek"
+      },
+      {
+        "path": "images/ATTACKS.md",
+        "purpose": "Part 1 results table",
+        "owner": "Tarek"
+      },
+      {
+        "path": "docs/database-schema.md",
+        "purpose": "Part 3 'justify your schema'",
+        "owner": "Tarek"
+      },
+      {
+        "path": "docs/screenshots",
+        "purpose": "GUI evidence",
+        "owner": "Tarek"
+      }
+    ]
+  },
+  "team": {
+    "sole_owner": "Tarek",
+    "decision": "2026-11-29: Tarek takes over 100% of the remaining work, including the scopes first assigned to Ayoub and Shokor. Their delivered work is kept and credited; every gap is a requirement row with responsible = Tarek.",
+    "Tarek": {
+      "status": "verified",
+      "role": "sole owner; original scope: Java core, database, JavaFX, integration, diagnosis rule",
+      "evidence": [
+        "java_code/src/main/java/com/mdib",
+        "docs/architecture.md",
+        "docs/diagnosis.md"
+      ],
+      "gaps_reassigned_to_Tarek": []
+    },
+    "Ayoub": {
+      "status": "verified",
+      "role": "original author: Python worker, YOLO detection, PGD/FGSM, attack metrics (PRs #3, #4)",
+      "evidence": [
+        "python_code/worker.py",
+        "python_code/attack.py",
+        "python_code/detector.py",
+        "python_code/test_worker.py",
+        "python_code/README.md",
+        "docs/team-audit.md"
+      ],
+      "gaps_reassigned_to_Tarek": [
+        "P1.5",
+        "P1.OUT2",
+        "P3.STEP3B"
+      ]
+    },
+    "Shokor": {
+      "status": "verified",
+      "role": "original author: OpenCV, HSV CBIR, restoration filters, recovery sweep (PRs #1, #5)",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/cbir",
+        "java_code/src/main/java/com/mdib/restoration",
+        "docs/cbir-descriptor.md",
+        "docs/restoration.md",
+        "report_assets/restoration_summary.csv",
+        "docs/team-audit.md"
+      ],
+      "gaps_reassigned_to_Tarek": [
+        "P2.1",
+        "P3.DIAG_SIGNALS"
+      ]
+    }
+  },
+  "gui": {
+    "type": "JavaFX desktop application (bonus +5%)",
+    "entry": "java_code: ./mvnw javafx:run",
+    "evidence": [
+      "java_code/src/main/java/com/mdib/ui",
+      "docs/screenshots/README.md"
+    ],
+    "screenshots": 12,
+    "note": "Screenshots were captured from the running app by the scripted tour; usability still needs Tarek's manual sign-off (manual_validation)."
+  },
+  "images": {
+    "manifest": "docs/acceptance/attack_manifest.json",
+    "format_rule": "Assignment PDF p.1: 8-bit unsigned RGB in [0,255], no clipping artifacts, no visible saturation. uint8, 3-channel and L-inf <= epsilon are checked by BAKSHEESH.sh on every run; visible saturation is judged on the manual checklist (P1.FMT).",
+    "measured_saturation": {
+      "measured_on": "2026-11-29",
+      "definition": "channel values equal to 0 or 255 in the poisoned PNG that were not 0/255 in the clean 640x640 parent",
+      "car": "0.0588%",
+      "bicycle": "1.6301%",
+      "bus": "0.3296%",
+      "dog": "0.1611%",
+      "motorcycle": "1.8441%",
+      "verdict": "numerically small; visible saturation is a visual judgement on the manual checklist"
+    },
+    "format_doc": "docs/acceptance/image_format.md",
+    "provenance_scope": "Origin and licence of the photos are not required by the professor (Tarek, 2026-11-30) and are not tracked."
+  },
+  "manual_validation": {
+    "checklist": "docs/acceptance/acceptance_checklist.md",
+    "gui_review": "pending",
+    "end_to_end": "pending",
+    "reviewed_by": null,
+    "reviewed_on": null,
+    "instructions": "Tarek: run every step in the checklist on the real app, tick each box, sign, then set gui_review and end_to_end to 'passed', reviewed_by 'Tarek' and reviewed_on to the date."
+  },
+  "deliverables": {
+    "report": {
+      "path": "docs/report/report.md",
+      "pdf": "docs/report/report.pdf",
+      "status": "missing",
+      "signed_off_by": null,
+      "action": "Report drafted (docs/report/report.md). Review every number, then set status 'complete' and signed_off_by 'Tarek'."
+    },
+    "video": {
+      "path": "docs/deliverables/video/mdib_45s.mp4",
+      "status": "missing",
+      "signed_off_by": null,
+      "url": null,
+      "action": "Tarek screen-records the running tool (ingest, diagnosis, poisoning with reference selection, de-poisoning, retrieval), edits to 9:16, 40-50 s, saves to the path."
+    },
+    "presentation": {
+      "path": "docs/deliverables/presentation/mdib_presentation.pptx",
+      "rehearsals": [],
+      "status": "missing",
+      "signed_off_by": null,
+      "action": "Build the 3-minute deck with an Appendix section; Tarek rehearses and times it."
+    },
+    "live_demo": {
+      "script": "docs/deliverables/demo/demo_script.md",
+      "rehearsals": [],
+      "performed_on": null,
+      "status": "missing",
+      "action": "Prepare the script and backup; Tarek rehearses (log date, duration_seconds <= 120, succeeded) and records performed_on after class."
+    }
+  },
+  "requirements": [
+    {
+      "id": "P1.1",
+      "category": "part1_attack",
+      "title": "Baseline detection with pre-trained YOLOv8",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "python_code/detector.py",
+        "python_code/worker.py"
+      ],
+      "requires_test": true,
+      "tests": [
+        "PythonWorkerTest.detectRealImageReturnsCarDetection",
+        "test_worker.test_detect_valid_image_returns_the_contract_fields"
+      ]
+    },
+    {
+      "id": "P1.2",
+      "category": "part1_attack",
+      "title": "Gradient attack (PGD) implemented",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "python_code/attack.py"
+      ],
+      "requires_test": true,
+      "tests": [
+        "test_worker.test_attack_on_the_car_image_succeeds_within_the_bound",
+        "PythonWorkerTest.attackRealImageReturnsSuccessfulTargetedAttack"
+      ]
+    },
+    {
+      "id": "P1.2B",
+      "category": "part1_attack",
+      "title": "Two attacks compared (PGD vs one-step FGSM)",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "images/attack_details/06_motorcycle_fgsm_eps8_horse.json",
+        "images/ATTACKS.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "P1.3",
+      "category": "part1_attack",
+      "title": "Attack is targeted (user-specified label)",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "python_code/attack.py",
+        "docs/acceptance/attack_manifest.json"
+      ],
+      "tests": [
+        "test_worker.test_attack_rejects_a_label_the_model_does_not_have"
+      ]
+    },
+    {
+      "id": "P1.4",
+      "category": "part1_attack",
+      "title": "L-inf bound with epsilon, PSNR and SSIM reported",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "images/ATTACKS.md",
+        "scripts/verify_attack_examples.py"
+      ],
+      "tests": []
+    },
+    {
+      "id": "P1.5",
+      "category": "part1_attack",
+      "title": "Success threshold defined AND justified",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "docs/decisions.md",
+        "python_code/attack.py",
+        "images/ATTACKS.md"
+      ],
+      "tests": [],
+      "note": "D2 in docs/decisions.md justifies 0.5 from measured confidences (clean 0.67-0.92, successes 0.87-0.9999)."
+    },
+    {
+      "id": "P1.OUT1",
+      "category": "part1_attack",
+      "title": "Clean, poisoned and amplified difference images saved",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "images/attack_details/car_clean640.png",
+        "images/car_poisoned_pgd_potted_plant_eps4.png",
+        "images/attack_details/car_diff_pgd_eps4_x20.png"
+      ],
+      "tests": []
+    },
+    {
+      "id": "P1.OUT2",
+      "category": "part1_attack",
+      "title": "Results table incl. original label + confidence",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "images/ATTACKS.md",
+        "scripts/verify_attack_examples.py"
+      ],
+      "tests": [],
+      "note": "Original-label confidence measured by YOLOv8n on each clean 640x640 parent (column 'Orig. conf.')."
+    },
+    {
+      "id": "P1.OUT3",
+      "category": "part1_attack",
+      "title": "Discussion: which attack worked better and why",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "images/ATTACKS.md",
+        "python_code/README.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "P1.FMT",
+      "category": "part1_attack",
+      "title": "Poisoned images 8-bit RGB [0,255], no clipping/visible saturation",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "partial",
+      "evidence": [
+        "scripts/verify_attack_examples.py"
+      ],
+      "tests": [],
+      "blocker": "format and bound verified automatically; 'no visible saturation' not yet judged by a human",
+      "action": "Tick the Images item of docs/acceptance/acceptance_checklist.md after inspecting the five PNGs."
+    },
+    {
+      "id": "P1.REPRO",
+      "category": "part1_attack",
+      "title": "Reproducible: seeds, logged parameters, saved intermediates",
+      "owner": "Tarek",
+      "original_author": "Ayoub",
+      "status": "done",
+      "evidence": [
+        "scripts/generate_attack_examples.sh",
+        "images/attack_details/01_car_pgd_eps4_potted_plant.json"
+      ],
+      "tests": []
+    },
+    {
+      "id": "P2.1",
+      "category": "part2_restoration",
+      "title": "Gaussian filtering: vary kernel size AND sigma",
+      "owner": "Tarek",
+      "original_author": "Shokor",
+      "status": "done",
+      "evidence": [
+        "report_assets/sweep_group05/summary.csv",
+        "report_assets/sweep_group05/README.md",
+        "java_code/src/main/java/com/mdib/restoration/RecoverySweep.java"
+      ],
+      "tests": [],
+      "note": "Kernel 3-9 sweep plus sigma 0.5/1.0/1.5/2.0 at k5 on the five deliverable images: recovery 0/5, 3/5, 5/5, 5/5; SSIM 0.95, 0.81, 0.73, 0.70."
+    },
+    {
+      "id": "P2.2",
+      "category": "part2_restoration",
+      "title": "Median filtering with window sweep",
+      "owner": "Tarek",
+      "original_author": "Shokor",
+      "status": "done",
+      "evidence": [
+        "report_assets/restoration_summary.csv",
+        "java_code/src/main/java/com/mdib/restoration/RecoverySweep.java"
+      ],
+      "requires_test": true,
+      "tests": [
+        "RestorerTest.medianRemovesSaltAndPepperBetterThanGaussian"
+      ]
+    },
+    {
+      "id": "P2.3",
+      "category": "part2_restoration",
+      "title": "Third baseline (bilateral, JPEG re-compression)",
+      "owner": "Tarek",
+      "original_author": "Shokor",
+      "status": "done",
+      "evidence": [
+        "report_assets/restoration_summary.csv",
+        "java_code/src/main/java/com/mdib/restoration/FilterStep.java"
+      ],
+      "tests": []
+    },
+    {
+      "id": "P2.4",
+      "category": "part2_restoration",
+      "title": "Contour reconstruction: Sobel/Laplacian + opening/closing",
+      "owner": "Tarek",
+      "original_author": "Shokor",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/restoration/Restorer.java",
+        "docs/restoration.md"
+      ],
+      "requires_test": true,
+      "tests": [
+        "RestorerTest.edgesThenMorphologyRecoverTheRectangleOutline",
+        "RestorerTest.laplacianGivesSingleChannelEdgeMap"
+      ]
+    },
+    {
+      "id": "P2.5",
+      "category": "part2_restoration",
+      "title": "Recovery test with the same detector",
+      "owner": "Tarek",
+      "original_author": "Shokor",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/service/RestorationService.java",
+        "docs/team-audit.md"
+      ],
+      "requires_test": true,
+      "tests": [
+        "WorkflowTest"
+      ]
+    },
+    {
+      "id": "P2.6",
+      "category": "part2_restoration",
+      "title": "Parameter sweep, operating point and app default",
+      "owner": "Tarek",
+      "original_author": "Shokor",
+      "status": "done",
+      "evidence": [
+        "report_assets/restoration_summary.csv",
+        "docs/restoration.md",
+        "report_assets/sweep_group05/summary.csv",
+        "docs/decisions.md"
+      ],
+      "tests": [
+        "WorkflowTest.bilateralD9IsTheDefaultRestorationPreset"
+      ],
+      "note": "Decision D3: the app's default preset is bilateral d9 (five-image sweep: 5/5 recovered, 5/5 clean kept, SSIM 0.8412); median 5x5 kept as the conservative preset (11/11, 7/7 across both studies). In-app bilateral runs #8-#13; the reference-guided image #23 was not recovered by bilateral, median recovered it (run #14)."
+    },
+    {
+      "id": "P2.OUT1",
+      "category": "part2_restoration",
+      "title": "Side-by-side grids with detector output",
+      "owner": "Tarek",
+      "original_author": "Shokor",
+      "status": "done",
+      "evidence": [
+        "report_assets/grid_bus_train_eps8.png",
+        "report_assets/grid_zidane_teddy_bear_eps8.png",
+        "report_assets/sweep_group05/grid_01_car_pgd_eps4_potted_plant.png"
+      ],
+      "tests": []
+    },
+    {
+      "id": "P2.OUT2",
+      "category": "part2_restoration",
+      "title": "Filter log stored in the database, in order",
+      "owner": "Tarek",
+      "original_author": "Shokor",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/database/FilterRunRepository.java"
+      ],
+      "requires_test": true,
+      "tests": [
+        "RepositoriesTest.filterRunKeepsOperationOrder"
+      ]
+    },
+    {
+      "id": "P3.DB",
+      "category": "part3_tool",
+      "title": "Database: lineage, attack/detection/filter metadata, descriptors; schema justified",
+      "owner": "Tarek",
+      "original_author": "Tarek",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/database/DatabaseInitializer.java",
+        "docs/database-schema.md"
+      ],
+      "requires_test": true,
+      "tests": [
+        "RepositoriesTest.lineageAncestryAndDescendants",
+        "RepositoriesTest.attacksAndDescriptors",
+        "RepositoriesTest.migratesVersionOneSchemaAndKeepsRows"
+      ]
+    },
+    {
+      "id": "P3.CBIR",
+      "category": "part3_tool",
+      "title": "HSV histogram (bins stated) + justified similarity metric",
+      "owner": "Tarek",
+      "original_author": "Shokor",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/cbir/HsvHistogramExtractor.java",
+        "docs/cbir-descriptor.md"
+      ],
+      "requires_test": true,
+      "tests": [
+        "HsvHistogramTest"
+      ]
+    },
+    {
+      "id": "P3.QUERY",
+      "category": "part3_tool",
+      "title": "Query by image and by text label",
+      "owner": "Tarek",
+      "original_author": "Tarek",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/service/RetrievalService.java",
+        "java_code/src/main/java/com/mdib/ui/views/SearchView.java"
+      ],
+      "requires_test": true,
+      "tests": [
+        "WorkflowTest",
+        "RepositoriesTest.labelSearchIsCaseInsensitiveAndCanFilterClean"
+      ]
+    },
+    {
+      "id": "P3.STEP1",
+      "category": "part3_tool",
+      "title": "Ingest: descriptors + detector + storage",
+      "owner": "Tarek",
+      "original_author": "Tarek",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/service/LibraryService.java"
+      ],
+      "requires_test": true,
+      "tests": [
+        "WorkflowTest"
+      ]
+    },
+    {
+      "id": "P3.STEP2",
+      "category": "part3_tool",
+      "title": "Diagnose with >= 2 signals and an explicit rule",
+      "owner": "Tarek",
+      "original_author": "Tarek",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/diagnosis/DiagnosisRule.java",
+        "docs/diagnosis.md"
+      ],
+      "requires_test": true,
+      "tests": [
+        "DiagnosisRuleTest"
+      ]
+    },
+    {
+      "id": "P3.DIAG_SIGNALS",
+      "category": "part3_tool",
+      "title": "HF-energy and blur-stability signal values",
+      "owner": "Tarek",
+      "original_author": "Shokor (assigned), implemented by Tarek",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/diagnosis/HighFrequencyEnergy.java",
+        "java_code/src/main/java/com/mdib/diagnosis/DiagnosisService.java",
+        "docs/diagnosis.md"
+      ],
+      "requires_test": true,
+      "tests": [
+        "WorkflowTest"
+      ]
+    },
+    {
+      "id": "P3.STEP3A",
+      "category": "part3_tool",
+      "title": "If poisoned: offer de-poisoning, before/after, restored child, filter log",
+      "owner": "Tarek",
+      "original_author": "Tarek",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/ui/views/RestoreView.java",
+        "docs/screenshots/07_restoration.png"
+      ],
+      "requires_test": true,
+      "tests": [
+        "WorkflowTest"
+      ]
+    },
+    {
+      "id": "P3.STEP3B",
+      "category": "part3_tool",
+      "title": "If clean: text target, reference search/selection, attack GUIDED by the reference",
+      "owner": "Tarek",
+      "original_author": "Ayoub (attack) / Tarek (workflow, reference guide)",
+      "status": "done",
+      "evidence": [
+        "python_code/attack.py",
+        "python_code/worker.py",
+        "java_code/src/main/java/com/mdib/service/AttackService.java",
+        "java_code/src/main/java/com/mdib/integration/PythonWorker.java",
+        "java_code/src/main/java/com/mdib/ui/views/AttackView.java",
+        "docs/decisions.md"
+      ],
+      "tests": [
+        "test_worker.test_the_reference_image_guides_the_attack",
+        "test_worker.test_reference_without_the_target_is_rejected",
+        "WorkflowTest.attackDiagnoseRestoreKeepsFullLineage"
+      ],
+      "requires_test": true,
+      "note": "Decision D1 (rewritten 2026-11-29): loss + lambda*(1-cos) between the source object's and the selected reference object's YOLOv8n P4 features. In-app run via the CLI: attacks #6 (car #1 -> bus, reference #3), success, Linf 4, cos 0.978 -> 0.998. The GUI path is a manual item in acceptance_checklist.md."
+    },
+    {
+      "id": "P3.STEP4",
+      "category": "part3_tool",
+      "title": "Browse: list, filter by status, lineage, attack and filter logs",
+      "owner": "Tarek",
+      "original_author": "Tarek",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/ui/views/AuditView.java",
+        "java_code/src/main/java/com/mdib/ui/LineageStrip.java"
+      ],
+      "requires_test": true,
+      "tests": [
+        "RepositoriesTest.statusIsDerivedFromTypeAndLatestDiagnosis"
+      ]
+    },
+    {
+      "id": "R.README",
+      "category": "repository",
+      "title": "README with dependencies and clear run instructions",
+      "owner": "Tarek",
+      "original_author": "Tarek",
+      "status": "done",
+      "evidence": [
+        "README.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "R.CLEAN",
+      "category": "repository",
+      "title": "Runs on a clean machine",
+      "owner": "Tarek",
+      "original_author": "Tarek",
+      "status": "missing",
+      "evidence": [],
+      "tests": [],
+      "blocker": "only verified on Tarek's Mac with existing caches; Windows untested",
+      "action": "Fresh clone on a second machine (ideally Windows), follow README only, run ./mvnw test and one GUI import; record the result in docs/acceptance/clean_machine_test.md and add it as evidence."
+    },
+    {
+      "id": "B.CROSS",
+      "category": "bonus",
+      "required": false,
+      "title": "Bonus: cross-testing on ChatGPT, Claude, Gemini",
+      "owner": "Tarek",
+      "original_author": "-",
+      "status": "missing",
+      "evidence": [],
+      "tests": [],
+      "action": "Optional +15%: neutral prompt, screenshots, comparison table, interpretation."
+    },
+    {
+      "id": "B.GUI",
+      "category": "bonus",
+      "required": false,
+      "title": "Bonus: working graphical interface",
+      "owner": "Tarek",
+      "original_author": "Tarek",
+      "status": "done",
+      "evidence": [
+        "java_code/src/main/java/com/mdib/ui",
+        "docs/screenshots/README.md"
+      ],
+      "tests": []
+    }
+  ]
+}

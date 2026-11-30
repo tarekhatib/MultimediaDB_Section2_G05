@@ -108,7 +108,25 @@ Observations:
 Limitations: only 2 source images (2 clean checks per filter); "recovered" and "kept" use
 the top-1 label at confidence ≥ 0.5, which is harsh on multi-object photos like `bus.jpg`.
 
+## Second sweep: the group's five images, and the app default (2026-11-29, Tarek)
+
+The same sweep was run on the five deliverable attacks in `images/` (car, bicycle, bus, dog,
+motorcycle; ε = 2–8). Output: `report_assets/sweep_group05/`.
+
+| Filter | Poisoned recovered | Clean kept | Mean SSIM to clean |
+|---|---|---|---|
+| bilateral d9 | 5/5 | 5/5 | **0.8412** |
+| median k5 | 5/5 | 5/5 | 0.6798 |
+
+On these images bilateral d9 recovers everything, keeps every clean label and stays much closer
+to the clean image. It is now the **app's default preset** (`RestorationService.PRESETS`, first
+entry; `docs/decisions.md`, D3). Median 5×5 is still offered as the conservative choice: across
+both studies it kept 7/7 clean images, bilateral d9 6/7 (the clean bus photo above).
+
+Run from the app with the new default (runs #8–#13): the five label-only poisoned images all
+recovered (SSIM to clean 0.80–0.91). The reference-guided poisoned car (#23, target bus) did not
+(bus 0.448); median 5×5 recovered it (car 0.518, run #14).
+
 ## Next
 
-- Diagnosis signals: high-frequency energy and label stability under mild blur.
-- Run the sweep on more images.
+- Run the sweep on more images, and on reference-guided attacks.

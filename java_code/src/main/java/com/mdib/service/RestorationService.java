@@ -47,12 +47,17 @@ public class RestorationService {
     public static final double RECOVERY_THRESHOLD = 0.5;
     private static final ObjectMapper JSON = new ObjectMapper();
 
-    /** Pipelines offered in the UI; the first one is Shokor's measured operating point. */
+    /**
+     * Pipelines offered in the UI. The first one is the app's default (docs/decisions.md, D3):
+     * bilateral d9 recovered 5/5 poisoned images in the group's five-image sweep with the highest
+     * SSIM to clean (0.84). Median 5x5, Shokor's earlier operating point, stays as the
+     * conservative choice: it kept every clean image in both studies.
+     */
     public static final Map<String, List<FilterStep>> PRESETS = new LinkedHashMap<>();
 
     static {
-        PRESETS.put("Median 5x5 (operating point)", List.of(FilterStep.median(5)));
-        PRESETS.put("Bilateral d9 (keeps detail)", List.of(FilterStep.bilateral(9, 75, 75)));
+        PRESETS.put("Bilateral d9 (default, keeps detail)", List.of(FilterStep.bilateral(9, 75, 75)));
+        PRESETS.put("Median 5x5 (conservative)", List.of(FilterStep.median(5)));
         PRESETS.put("Gaussian 7x7", List.of(FilterStep.gaussian(7, 0)));
         PRESETS.put("Median 3x3 (gentle)", List.of(FilterStep.median(3)));
         PRESETS.put("JPEG re-compression q50", List.of(FilterStep.jpeg(50)));
