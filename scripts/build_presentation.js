@@ -60,7 +60,7 @@ slides.push((p, n) => {
   txt(s, "MDIP PROJECT 26_27 · SECTION 2 · GROUP 05", 0.6, 0.6, 7, 0.35, { fontSize: 13, bold: true, color: C.accent, charSpacing: 2 });
   txt(s, "Adversarial Image Poisoning, Defensive Restoration & Multimedia Indexing", 0.6, 1.1, 6.4, 2.3, { fontSize: 34, bold: true });
   txt(s, "MDIB: a desktop tool that attacks an object detector, repairs the image, and catches poisoned images automatically", 0.6, 3.55, 6.2, 1.1, { fontSize: 17, color: C.muted });
-  txt(s, "Presented by Tarek", 0.6, 6.4, 6, 0.4, { fontSize: 14, color: C.muted });
+  txt(s, "Presented by Tarek, Ayoub and Shokor", 0.6, 6.4, 6, 0.4, { fontSize: 14, color: C.muted });
   const iy = 1.25, iw = 2.75;
   s.addImage({ path: R("docs/attack_examples/attack_details/car_clean640.png"), x: 7.3, y: iy, w: iw, h: iw });
   s.addImage({ path: R("docs/attack_examples/car_poisoned_pgd_potted_plant_eps4.png"), x: 10.2, y: iy, w: iw, h: iw });
