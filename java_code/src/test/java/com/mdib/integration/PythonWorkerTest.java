@@ -83,7 +83,7 @@ class PythonWorkerTest {
         PythonWorker worker = new PythonWorker(projectRoot);
 
         JsonNode result = worker.detect(
-                Path.of("images/car.jpg")
+                Path.of("docs/attack_examples/car.jpg")
         );
 
         assertTrue(result.path("success").asBoolean());
@@ -106,7 +106,7 @@ class PythonWorkerTest {
         PythonWorker worker = new PythonWorker(projectRoot);
 
         JsonNode result = worker.attack(
-                Path.of("images/car.jpg"),
+                Path.of("docs/attack_examples/car.jpg"),
                 "potted plant",
                 Path.of("attack_output"),
                 4

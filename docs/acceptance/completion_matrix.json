@@ -26,7 +26,7 @@
   ],
   "structure": {
     "verified": true,
-    "basis": "PDF 'Deliverables': repository with README, dependency list, clear run instructions; Tarek's brief: images/ with five examples",
+    "basis": "PDF 'Deliverables': repository with README, dependency list, clear run instructions; instructor's notes (2026-11-30): java_code/, python_code/ (optional), report.pdf, 45sec_video.mp4, images/ at the root",
     "required_paths": [
       {
         "path": "README.md",
@@ -55,11 +55,11 @@
       },
       {
         "path": "images",
-        "purpose": "five source images and attacked outputs",
+        "purpose": "instructor-format originals, attacked and repaired PNGs (>= 5 images)",
         "owner": "Tarek"
       },
       {
-        "path": "images/ATTACKS.md",
+        "path": "docs/attack_examples/ATTACKS.md",
         "purpose": "Part 1 results table",
         "owner": "Tarek"
       },
@@ -71,6 +71,16 @@
       {
         "path": "docs/screenshots",
         "purpose": "GUI evidence",
+        "owner": "Tarek"
+      },
+      {
+        "path": "report.pdf",
+        "purpose": "written report (instructor's notes: at the root)",
+        "owner": "Tarek"
+      },
+      {
+        "path": "45sec_video.mp4",
+        "purpose": "45-second vertical video (instructor's notes: at the root)",
         "owner": "Tarek"
       }
     ]
@@ -133,7 +143,7 @@
     "note": "Screenshots were captured from the running app by the scripted tour; usability still needs Tarek's manual sign-off (manual_validation)."
   },
   "images": {
-    "manifest": "docs/acceptance/attack_manifest.json",
+    "manifest": "docs/acceptance/images_manifest.json",
     "format_rule": "Assignment PDF p.1: 8-bit unsigned RGB in [0,255], no clipping artifacts, no visible saturation. uint8, 3-channel and L-inf <= epsilon are checked by BAKSHEESH.sh on every run; visible saturation is judged on the manual checklist (P1.FMT).",
     "measured_saturation": {
       "measured_on": "2026-11-29",
@@ -146,7 +156,9 @@
       "verdict": "numerically small; visible saturation is a visual judgement on the manual checklist"
     },
     "format_doc": "docs/acceptance/image_format.md",
-    "provenance_scope": "Origin and licence of the photos are not required by the professor (Tarek, 2026-11-30) and are not tracked."
+    "provenance_scope": "Origin and licence of the photos are not required by the professor (Tarek, 2026-11-30) and are not tracked.",
+    "naming_rule": "Instructor's notes (2026-11-30): images/ with at least 5 different images, different attacks and targets, no boxes or labels drawn; original <object>_<accuracy>.png, attacked <object>_<acc>_to_<newObject>_<newAcc>_<model>_<attack>.png, repaired <object>_<attackedObject>_<repairedObject>_<newAcc>_<repair>.png. Built by scripts/build_submission_images.py; every accuracy re-measured on the file; checked by BAKSHEESH.sh gate 3.2.",
+    "earlier_examples": "docs/attack_examples/ (previous five label-only examples, ATTACKS.md, worker JSONs)"
   },
   "manual_validation": {
     "checklist": "docs/acceptance/acceptance_checklist.md",
@@ -159,17 +171,17 @@
   "deliverables": {
     "report": {
       "path": "docs/report/report.md",
-      "pdf": "docs/report/report.pdf",
+      "pdf": "report.pdf",
       "status": "missing",
       "signed_off_by": null,
-      "action": "Report drafted (docs/report/report.md). Review every number, then set status 'complete' and signed_off_by 'Tarek'."
+      "action": "report.pdf at the root is printed from docs/report/report.md (scripts/report_to_html.py + Chrome). Review every number, then set status 'complete' and signed_off_by 'Tarek'."
     },
     "video": {
-      "path": "docs/deliverables/video/mdib_45s.mp4",
+      "path": "45sec_video.mp4",
       "status": "missing",
       "signed_off_by": null,
       "url": null,
-      "action": "Tarek screen-records the running tool (ingest, diagnosis, poisoning with reference selection, de-poisoning, retrieval), edits to 9:16, 40-50 s, saves to the path."
+      "action": "45sec_video.mp4 is edited from Tarek's six screen recordings of the real app (scripts/make_short.swift: cuts, crops and captions only, 44.7 s, 1080x1920). Tarek watches it, confirms every caption matches the footage, then sets status 'complete' and signed_off_by 'Tarek'."
     },
     "presentation": {
       "path": "docs/deliverables/presentation/mdib_presentation.pptx",
@@ -228,8 +240,8 @@
       "original_author": "Ayoub",
       "status": "done",
       "evidence": [
-        "images/attack_details/06_motorcycle_fgsm_eps8_horse.json",
-        "images/ATTACKS.md"
+        "docs/attack_examples/attack_details/06_motorcycle_fgsm_eps8_horse.json",
+        "docs/attack_examples/ATTACKS.md"
       ],
       "tests": []
     },
@@ -256,7 +268,7 @@
       "original_author": "Ayoub",
       "status": "done",
       "evidence": [
-        "images/ATTACKS.md",
+        "docs/attack_examples/ATTACKS.md",
         "scripts/verify_attack_examples.py"
       ],
       "tests": []
@@ -271,7 +283,7 @@
       "evidence": [
         "docs/decisions.md",
         "python_code/attack.py",
-        "images/ATTACKS.md"
+        "docs/attack_examples/ATTACKS.md"
       ],
       "tests": [],
       "note": "D2 in docs/decisions.md justifies 0.5 from measured confidences (clean 0.67-0.92, successes 0.87-0.9999)."
@@ -284,9 +296,9 @@
       "original_author": "Ayoub",
       "status": "done",
       "evidence": [
-        "images/attack_details/car_clean640.png",
-        "images/car_poisoned_pgd_potted_plant_eps4.png",
-        "images/attack_details/car_diff_pgd_eps4_x20.png"
+        "docs/attack_examples/attack_details/car_clean640.png",
+        "docs/attack_examples/car_poisoned_pgd_potted_plant_eps4.png",
+        "docs/attack_examples/attack_details/car_diff_pgd_eps4_x20.png"
       ],
       "tests": []
     },
@@ -298,7 +310,7 @@
       "original_author": "Ayoub",
       "status": "done",
       "evidence": [
-        "images/ATTACKS.md",
+        "docs/attack_examples/ATTACKS.md",
         "scripts/verify_attack_examples.py"
       ],
       "tests": [],
@@ -312,7 +324,7 @@
       "original_author": "Ayoub",
       "status": "done",
       "evidence": [
-        "images/ATTACKS.md",
+        "docs/attack_examples/ATTACKS.md",
         "python_code/README.md"
       ],
       "tests": []
@@ -340,7 +352,7 @@
       "status": "done",
       "evidence": [
         "scripts/generate_attack_examples.sh",
-        "images/attack_details/01_car_pgd_eps4_potted_plant.json"
+        "docs/attack_examples/attack_details/01_car_pgd_eps4_potted_plant.json"
       ],
       "tests": []
     },

@@ -1,11 +1,11 @@
 {
-  "generated_from": "images/attack_details/0[1-5]_*.json (worker output, verified by scripts/verify_attack_examples.py)",
+  "generated_from": "docs/attack_examples/attack_details/0[1-5]_*.json (worker output, verified by scripts/verify_attack_examples.py)",
   "note": "All five use PGD with different epsilon/steps/seed configurations; FGSM (example 06) failed and is kept as a comparison, not a deliverable.",
   "examples": [
     {
-      "source": "images/car.jpg",
-      "output": "images/car_poisoned_pgd_potted_plant_eps4.png",
-      "details": "images/attack_details/01_car_pgd_eps4_potted_plant.json",
+      "source": "docs/attack_examples/car.jpg",
+      "output": "docs/attack_examples/car_poisoned_pgd_potted_plant_eps4.png",
+      "details": "docs/attack_examples/attack_details/01_car_pgd_eps4_potted_plant.json",
       "attack": "pgd eps=4 steps=50 seed=0",
       "method": "pgd",
       "target": "potted plant",
@@ -21,9 +21,9 @@
       }
     },
     {
-      "source": "images/bicycle.jpg",
-      "output": "images/bicycle_poisoned_pgd_umbrella_eps2.png",
-      "details": "images/attack_details/02_bicycle_pgd_eps2_umbrella.json",
+      "source": "docs/attack_examples/bicycle.jpg",
+      "output": "docs/attack_examples/bicycle_poisoned_pgd_umbrella_eps2.png",
+      "details": "docs/attack_examples/attack_details/02_bicycle_pgd_eps2_umbrella.json",
       "attack": "pgd eps=2 steps=100 seed=0",
       "method": "pgd",
       "target": "umbrella",
@@ -39,9 +39,9 @@
       }
     },
     {
-      "source": "images/bus.jpg",
-      "output": "images/bus_poisoned_pgd_train_eps8.png",
-      "details": "images/attack_details/03_bus_pgd_eps8_train.json",
+      "source": "docs/attack_examples/bus.jpg",
+      "output": "docs/attack_examples/bus_poisoned_pgd_train_eps8.png",
+      "details": "docs/attack_examples/attack_details/03_bus_pgd_eps8_train.json",
       "attack": "pgd eps=8 steps=50 seed=0",
       "method": "pgd",
       "target": "train",
@@ -57,9 +57,9 @@
       }
     },
     {
-      "source": "images/dog.jpg",
-      "output": "images/dog_poisoned_pgd_teddy_bear_eps6.png",
-      "details": "images/attack_details/04_dog_pgd_eps6_teddy_bear.json",
+      "source": "docs/attack_examples/dog.jpg",
+      "output": "docs/attack_examples/dog_poisoned_pgd_teddy_bear_eps6.png",
+      "details": "docs/attack_examples/attack_details/04_dog_pgd_eps6_teddy_bear.json",
       "attack": "pgd eps=6 steps=30 seed=0",
       "method": "pgd",
       "target": "teddy bear",
@@ -75,9 +75,9 @@
       }
     },
     {
-      "source": "images/motorcycle.jpg",
-      "output": "images/motorcycle_poisoned_pgd_horse_eps3.png",
-      "details": "images/attack_details/05_motorcycle_pgd_eps3_horse.json",
+      "source": "docs/attack_examples/motorcycle.jpg",
+      "output": "docs/attack_examples/motorcycle_poisoned_pgd_horse_eps3.png",
+      "details": "docs/attack_examples/attack_details/05_motorcycle_pgd_eps3_horse.json",
       "attack": "pgd eps=3 steps=75 seed=7",
       "method": "pgd",
       "target": "horse",

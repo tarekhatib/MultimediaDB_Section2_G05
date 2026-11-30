@@ -16,13 +16,13 @@ The first run downloads `yolov8n.pt` (about 6 MB). Weights are not committed.
 
 Detect:
 ```
-python python_code/worker.py detect --input images/car.jpg [--conf 0.25]
+python python_code/worker.py detect --input docs/attack_examples/car.jpg [--conf 0.25]
 ```
 Result: `success`, `input`, `model`, `detections` (`label`, `confidence`, `bbox` as `[x1, y1, x2, y2]` pixels), `error`.
 
 Attack:
 ```
-python python_code/worker.py attack --input images/car.jpg --target "potted plant" --out-dir attack_output [--epsilon 4] [--steps 50] [--seed 0] [--threshold 0.5] [--method pgd|fgsm]
+python python_code/worker.py attack --input docs/attack_examples/car.jpg --target "potted plant" --out-dir attack_output [--epsilon 4] [--steps 50] [--seed 0] [--threshold 0.5] [--method pgd|fgsm]
 ```
 Result adds: `attack`, `original_label`, `target_label`, `method`, `eps` (in /255 units), `steps`, `seed`, `candidates_attacked`, `attack_success`, `success_threshold`, `detections_after`, `linf`, `psnr`, `ssim`, `images` (`clean`, `poisoned`, `difference` paths), `timestamp` (UTC) and `versions` (torch, ultralytics).
 
@@ -42,11 +42,11 @@ Targeted L-infinity attack on the raw YOLOv8n network. The loss is a binary cros
 - Images are resized to 640x640, so the saved `*_clean640.png` is the parent of the poisoned image.
 - The reference guides the attack in the detector's feature space, not in pixels: the poisoned image does not look like the reference. A reference without a target detection is rejected.
 - Results are reproducible for the same command, reference and environment. The seed is logged but does not change the result, because the attack starts from the clean image.
-- Evaluated on the five source images in `images/` (label-only, `images/ATTACKS.md`) and on one car image with two references (`test_worker.py`) plus one in-app guided run.
+- Evaluated on the five source images in `images/` (label-only, `docs/attack_examples/ATTACKS.md`) and on one car image with two references (`test_worker.py`) plus one in-app guided run.
 
 ## Tests
 
 ```
 python python_code/test_worker.py
 ```
-Takes about a minute because it runs one real attack on `images/car.jpg` (skipped if that file is missing).
+Takes about a minute because it runs one real attack on `docs/attack_examples/car.jpg` (skipped if that file is missing).

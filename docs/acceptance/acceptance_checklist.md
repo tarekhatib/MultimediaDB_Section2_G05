@@ -14,7 +14,7 @@ ticked only for what you saw on screen.
 - [ ] gui: a long job (attack) shows the busy overlay and the app stays responsive afterwards
 
 ## Ingest
-- [ ] import: *Import images* with the five files in `images/`; five originals appear in the library
+- [ ] import: *Import images* with the five originals in `images/` (`<object>_<accuracy>.png`); five originals appear in the library
 - [ ] detect: each original shows YOLO boxes and labels (car, bicycle, bus, dog, motorcycle)
 - [ ] import: importing `car.jpg` a second time is reported as already present (no duplicate)
 
@@ -46,7 +46,7 @@ Rule (assignment PDF p. 1, the only format source): 8-bit unsigned RGB in [0, 25
 artifacts, no visible saturation. The 8-bit/RGB/[0, 255] part is checked by `BAKSHEESH.sh`; this
 item is the visual part.
 
-- [ ] Each of the five poisoned PNGs in `images/` looks visually convincing next to its clean
+- [ ] Each attacked PNG in `images/` looks visually convincing next to its clean
       parent at 100% zoom, with no visible saturation or clipping (see measured values in
       `docs/acceptance/image_format.md`)
 

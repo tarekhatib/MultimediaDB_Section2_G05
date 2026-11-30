@@ -110,7 +110,7 @@ the top-1 label at confidence ≥ 0.5, which is harsh on multi-object photos lik
 
 ## Second sweep: the group's five images, and the app default (2026-11-29, Tarek)
 
-The same sweep was run on the five deliverable attacks in `images/` (car, bicycle, bus, dog,
+The same sweep was run on the five earlier example attacks in `docs/attack_examples/` (car, bicycle, bus, dog,
 motorcycle; ε = 2–8). Output: `report_assets/sweep_group05/`.
 
 | Filter | Poisoned recovered | Clean kept | Mean SSIM to clean |

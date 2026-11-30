@@ -1,7 +1,7 @@
 # Recovery sweep on the group's five attacked images (2026-11-29)
 
-Inputs: the five deliverable attacks in `images/` (poisoned PNG + clean 640x640 parent from
-`images/attack_details/`). Same detector (YOLOv8n), recovery = original label is the top
+Inputs: the five earlier example attacks in `docs/attack_examples/` (poisoned PNG + clean 640x640 parent from
+`docs/attack_examples/attack_details/`). Same detector (YOLOv8n), recovery = original label is the top
 detection with confidence >= 0.5 (decision D2). Every filter is also run on the five clean
 parents ("clean_kept" = label unchanged).
 
@@ -12,8 +12,8 @@ median k3-k7, bilateral d5/d9, JPEG q90/75/50 (`RecoverySweep.CANDIDATES`).
 - `recovery.csv`: one row per image x filter
 - `grid_*.png`: clean | poisoned | best setting of each filter family, detector label under each
 
-Reproduce from the repository root (the input JSONs are the files in `images/attack_details/0[1-5]_*.json`
-with `images.clean` / `images.poisoned` pointed at the copies in `images/`):
+Reproduce from the repository root (the input JSONs are the files in `docs/attack_examples/attack_details/0[1-5]_*.json`
+with `images.clean` / `images.poisoned` pointed at the copies in `docs/attack_examples/`):
 
     java_code/mvnw -f java_code/pom.xml compile exec:java \
       -Dexec.mainClass=com.mdib.restoration.RecoverySweep -Dexec.args="<attack-json-folder> <output-folder>"

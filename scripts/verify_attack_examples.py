@@ -1,9 +1,9 @@
-"""Verifies the attacked examples in images/ and writes images/ATTACKS.md.
+"""Verifies the attacked examples in images/ and writes docs/attack_examples/ATTACKS.md.
 
 Run from the repository root with the project venv:
     python_code/.venv/bin/python scripts/verify_attack_examples.py
 
-For every worker result JSON in images/attack_details/ it checks that the poisoned PNG
+For every worker result JSON in docs/attack_examples/attack_details/ it checks that the poisoned PNG
 exists, is 8-bit 3-channel, stays within L-inf <= epsilon of its clean 640x640 parent, and
 re-runs the detector on the file in images/ (independently of the worker's own check).
 """
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python_code"))
 from detector import detect  # noqa: E402
 
-DETAILS = ROOT / "images" / "attack_details"
+DETAILS = ROOT / "docs" / "attack_examples" / "attack_details"
 SOURCES = ["car.jpg", "bicycle.jpg", "bus.jpg", "dog.jpg", "motorcycle.jpg"]
 
 
@@ -32,7 +32,7 @@ def main():
             failures += 1
             continue
         poisoned_name = Path(r["images"]["poisoned"]).name
-        deliverable = ROOT / "images" / poisoned_name
+        deliverable = ROOT / "docs" / "attack_examples" / poisoned_name
         is_deliverable = deliverable.exists()
         poisoned_path = deliverable if is_deliverable else DETAILS / poisoned_name
         clean_path = DETAILS / Path(r["images"]["clean"]).name
@@ -96,9 +96,9 @@ def main():
                  "Clean originals are never modified.")
     lines.append("")
     for src in SOURCES:
-        lines.append(f"- `images/{src}`")
-    (ROOT / "images" / "ATTACKS.md").write_text("\n".join(lines) + "\n")
-    print("wrote images/ATTACKS.md")
+        lines.append(f"- `docs/attack_examples/{src}`")
+    (ROOT / "docs" / "attack_examples" / "ATTACKS.md").write_text("\n".join(lines) + "\n")
+    print("wrote docs/attack_examples/ATTACKS.md")
     return 1 if failures else 0
 
 

@@ -43,7 +43,7 @@ a JSON contract (`docs/python-java-integration.md`). Image files live on disk an
 everything else.
 
 ### 2.2 Data
-Five source photos are in `images/`: car (3000×1775), bicycle (1290×860), bus (1290×860),
+Five source photos (originals in `images/` as `<object>_<accuracy>.png`, JPGs in `docs/attack_examples/`): car (3000×1775), bicycle (1290×860), bus (1290×860),
 dog (1264×848) and motorcycle (1173×860), all 8-bit RGB JPEG, plus the two Ultralytics sample
 photos (`bus.jpg`, `zidane.jpg`) used in the first restoration study.
 The format rule comes from the assignment (p. 1): poisoned images stay 8-bit unsigned RGB in
@@ -178,11 +178,11 @@ target guide and stored with the attack (decision D1).
 
 Original confidences are measured on the clean 640×640 image the attack starts from. Every
 poisoned file is a 640×640, 3-channel uint8 PNG, and its measured L∞ equals its ε
-(`scripts/verify_attack_examples.py`). Source: `images/ATTACKS.md`.
+(`scripts/verify_attack_examples.py`). Source: `docs/attack_examples/ATTACKS.md`.
 
-![Car: clean 640×640, poisoned (ε = 4, "potted plant" 0.9989)](../../images/attack_details/car_clean640.png)
-![Poisoned car](../../images/car_poisoned_pgd_potted_plant_eps4.png)
-![Difference |poisoned − clean| × 20](../../images/attack_details/car_diff_pgd_eps4_x20.png)
+![Car: clean 640×640, poisoned (ε = 4, "potted plant" 0.9989)](../attack_examples/attack_details/car_clean640.png)
+![Poisoned car](../attack_examples/car_poisoned_pgd_potted_plant_eps4.png)
+![Difference |poisoned − clean| × 20](../attack_examples/attack_details/car_diff_pgd_eps4_x20.png)
 
 *Figure 1. Clean, poisoned and ×20 difference for example 1.*
 
@@ -193,7 +193,7 @@ the top class has to push the target score up and the original down on hundreds 
 boxes at once. One step along the sign of the first gradient overshoots in some pixels and
 undershoots in others. PGD takes 30–100 small steps, recomputes the gradient each time and
 re-projects into the ε-ball, so it follows the loss surface and spends its budget only where it
-helps.
+helps. FGSM did reach a semantically close target later (bus → truck at ε = 4, section 5.6).
 
 **Reference-guided attack.** Same source and target, two different references: the car attacked
 toward *person*, ε = 4, 50 steps, guided by two public Ultralytics sample photos that contain
@@ -338,6 +338,30 @@ the blur, matching its resistance to bilateral d9.
 
 *Figure 4. Library with the lineage filmstrip: original → resized → poisoned → restored.*
 
+### 5.6 Submission image set (`images/`)
+
+`images/` follows the instructor's naming format: originals `<object>_<accuracy>.png`, attacked
+`<object>_<acc>_to_<newObject>_<newAcc>_yolov8n_<attack>.png`, repaired
+`<object>_<attackedObject>_<repairedObject>_<newAcc>_<repair>.png`. No boxes or labels are drawn. Every
+accuracy is YOLOv8n's top-1 confidence measured again on that file (two decimals). All seven rows are
+app records (attack and filter-run ids in `docs/acceptance/images_manifest.json`), measured 2026-11-30.
+
+| Original | Attack, ε | Attacked top-1 | PSNR / SSIM | Repair | Repaired top-1 |
+|---|---|---|---|---|---|
+| car (0.86) | pgd, 4 | potted plant (0.9989) | 40.02 / 0.9765 | Bilateral d9 (default, keeps detail) | car (0.8819) |
+| dog (0.93) | pgd, 4 | teddy bear (0.9975) | 40.12 / 0.9605 | Bilateral d9 (default, keeps detail) | dog (0.8706) |
+| bicycle (0.93) | pgd, 2 | umbrella (0.9997) | 43.81 / 0.9895 | Bilateral d9 (default, keeps detail) | bicycle (0.8478) |
+| bus (0.88) | pgd, 8 | train (0.9988) | 34.29 / 0.9453 | Bilateral d9 (default, keeps detail) | bus (0.9106) |
+| motorcycle (0.87) | pgd, 3 | horse (0.9999) | 40.92 / 0.9855 | Bilateral d9 (default, keeps detail) | motorcycle (0.8543) |
+| car (0.86) | pgd-guided, 4 | bus (0.9991) | 39.83 / 0.9759 | Median 5x5 (conservative) | car (0.5178) |
+| bus (0.88) | fgsm, 4 | truck (0.6164) | 36.12 / 0.9624 | Bilateral d9 (default, keeps detail) | truck (0.7858) |
+
+Original accuracies here are measured on the full-resolution photo, so they differ from the
+640×640 values in §5.1. One-step FGSM did reach a semantically close target (bus → truck, ε = 4, 0.6164)
+where it failed on motorcycle → horse at ε = 8. No filter in the tool repairs it: bilateral d9, median
+5×5, Gaussian 7×7, median 3×3 and JPEG q50 all still give *truck* (filter runs #15–#19). A FGSM car →
+truck attack (attack #8) behaved the same way. We keep the failure in the set rather than hide it.
+
 ## 6. Evaluation metrics
 | Metric | Definition | Used for |
 |---|---|---|
@@ -364,10 +388,12 @@ no claim about them. The protocol we would follow:
 - **The reference guides features, not pixels (D1).** The guide is the reference object's pooled
   features at one detector layer. The poisoned image does not look like the reference. The two
   test references are both people and already similar (cos 0.936), so the measured effect is a few
-  hundredths of cosine: real and repeatable, but small. λ was not tuned, and the five committed
-  deliverables are label-only runs made before the guide existed.
+  hundredths of cosine: real and repeatable, but small. λ was not tuned. The five earlier examples in `docs/attack_examples/` are label-only runs made
+  before the guide existed; `images/` contains one guided run (car → bus).
 - **Default filter vs guided attacks.** Bilateral d9 did not undo the one reference-guided attack
   we ran in the app; median 5×5 did (section 5.3).
+- **FGSM residue survives filtering.** Neither successful FGSM attack (bus → truck, car → truck) was
+  repaired by the filters we tried: five for the bus, two for the car (section 5.6).
 - **Diagnosis depends on a clean relative in the database.** S1 and S3 need a similar clean image.
   A poisoned image with no such relative can only reach *suspicious*, through S2 alone. S3's margin
   is thin (highest clean ratio 1.004, lowest poisoned 1.019), which is why it has the smallest weight.

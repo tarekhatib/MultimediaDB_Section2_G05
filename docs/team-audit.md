@@ -20,13 +20,13 @@ tests or a run.
 | Area (owner) | Status | Evidence | Gap / follow-up |
 |---|---|---|---|
 | YOLO detection worker (Ayoub) | **Done** | PR #3; `detector.py`, `worker.py detect`; JSON contract; used by every import in the app | — |
-| Targeted PGD attack (Ayoub) | **Done** | PR #4; `attack.py`; 5/5 attacks in `images/ATTACKS.md` succeed, reproduced in the app with identical PSNR/SSIM | — |
+| Targeted PGD attack (Ayoub) | **Done** | PR #4; `attack.py`; 5/5 attacks in `docs/attack_examples/ATTACKS.md` succeed, reproduced in the app with identical PSNR/SSIM | — |
 | Second attack type (Ayoub) | **Partial** | `--method fgsm` exists | FGSM is PGD's one-step special case and never reached the target (his README: ε 1, 2, 4, 8) |
 | Attack metrics (Ayoub) | **Done** | L∞, PSNR, SSIM, detections after, versions, timestamp in the worker JSON | — |
 | Reference image steers attack (Ayoub) | **Missing** | His README: "a reference image does not steer the attack yet" | Spec step 3.b expects the reference image to matter; at least explain it in the report |
 | Seed affects attack (Ayoub) | **By design** | His README: the attack starts from the clean image, so the seed has no effect | Say so in the report, or add a random start |
 | Python tests (Ayoub) | **Done** | `test_worker.py`, 4 tests pass (ran 2026-11-29) | — |
-| Evaluation breadth (Ayoub) | **Partial** | His README: "Evaluated so far on one image" | `images/ATTACKS.md` now covers 5 images; he should check the numbers |
+| Evaluation breadth (Ayoub) | **Partial** | His README: "Evaluated so far on one image" | `docs/attack_examples/ATTACKS.md` now covers 5 images; he should check the numbers |
 | HSV histogram CBIR (Shokor) | **Done** | PR #1 (+ #2 integration); `cbir/*`; `HsvHistogramTest` 10 tests; used by Visual search and diagnosis S1 | — |
 | Restoration filters (Shokor) | **Done** | PR #5; `FilterStep`, `Restorer`, `ImageQuality`; `RestorerTest` 10 tests; used by step 3a | — |
 | Recovery sweep and operating point (Shokor) | **Done, narrow** | `RecoverySweep`, `report_assets/restoration_summary.csv`: median 5×5 recovers 6/6 and keeps 2/2 clean | Only 2 source images (his doc says so). In the app, median 5×5 also recovered 5/5 of the group's poisoned images (table below) |
@@ -43,7 +43,7 @@ tests or a run.
 **Verified:**
 - `worker.py detect` returns the documented JSON; the app has used it for every import.
 - `worker.py attack` (PGD): the four documented attacks re-run inside the app reproduce
-  `images/ATTACKS.md` exactly, for example bicycle → umbrella ε 2 PSNR 43.81 SSIM 0.9895 and
+  `docs/attack_examples/ATTACKS.md` exactly, for example bicycle → umbrella ε 2 PSNR 43.81 SSIM 0.9895 and
   bus → train ε 8 PSNR 34.29 SSIM 0.9453. The worker is deterministic.
 - `test_worker.py`: 4/4 pass. The Java `PythonWorkerTest` runs the real worker (detect, attack).
 
@@ -56,7 +56,7 @@ review it.
    toward the reference's activations), or write in the report why targeting by label is enough.
 2. Either a second attack that works (for example a random start, or a different loss), or report
    FGSM honestly as the failed baseline.
-3. Check the 5-image numbers in `images/ATTACKS.md` and add them to his report section.
+3. Check the 5-image numbers in `docs/attack_examples/ATTACKS.md` and add them to his report section.
 4. Commit with a proper `git config user.name` (commits show `DESKTOP-3PI7MUG\User`).
 
 ## Shokor: OpenCV, CBIR, restoration

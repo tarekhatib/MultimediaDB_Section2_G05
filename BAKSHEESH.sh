@@ -206,7 +206,7 @@ check("academic_deliverables", "Written report", not probs,
 
 # 2.2 45-second vertical video
 vid = d("video")
-vp = inside(vid.get("path", "docs/deliverables/video/mdib_45s.mp4"))
+vp = inside(vid.get("path", "45sec_video.mp4"))
 probs = []
 if vp is None or not vp.is_file() or vp.stat().st_size == 0:
     probs.append(f"video file missing ({vid.get('path', 'docs/deliverables/video/mdib_45s.mp4')})")
@@ -311,48 +311,56 @@ check("acceptance_gates", "Professor assignment referenced (with SHA-256)",
       isinstance(srcs, list) and any(isinstance(s, dict) and s.get("sha256") for s in srcs),
       "Add the assignment PDF with its SHA-256 to assignment_source.")
 
-# 3.2 five attacked examples, re-measured
+# 3.2 instructor-format images/ (>= 5 images, different attacks and targets), re-measured
 probs = []
-if not manifest:
-    probs.append("docs/acceptance/attack_manifest.json missing or invalid")
-else:
-    try:
-        import cv2, numpy as np
-        exs = manifest.get("examples", [])
-        if len(exs) < 5:
-            raise ValueError("fewer than five examples")
-        srcset, outset, targets, attacks = set(), set(), set(), set()
-        for n, ex in enumerate(exs[:5], 1):
-            for key in ("source", "attack", "target", "output"):
-                if not ex.get(key):
-                    raise ValueError(f"example {n} missing '{key}'")
-            s, o = inside(ex["source"]), inside(ex["output"])
-            if s is None or not s.is_file():
-                raise ValueError(f"example {n} source missing: {ex['source']}")
-            if o is None or not o.is_file() or "images" not in o.relative_to(root).parts:
-                raise ValueError(f"example {n} output missing or not under images/: {ex['output']}")
-            if ex.get("attack_success") is not True:
-                raise ValueError(f"example {n} is not a successful attack")
-            srcset.add(s); outset.add(o)
-            targets.add(str(ex["target"]).lower()); attacks.add(str(ex["attack"]).lower())
-            a = cv2.imread(str(o), cv2.IMREAD_UNCHANGED)
-            if a is None or a.dtype != np.uint8 or a.ndim != 3 or a.shape[2] != 3:
-                raise ValueError(f"{o.name} is not an 8-bit 3-channel image")
-            eps = re.search(r"eps=(\d+)", ex["attack"])
-            clean = root / "images/attack_details" / (s.stem + "_clean640.png")
-            c = cv2.imread(str(clean), cv2.IMREAD_UNCHANGED)
-            if c is None or c.shape != a.shape:
-                raise ValueError(f"clean parent {clean.name} missing or different size")
-            linf = int(np.abs(a.astype(int) - c.astype(int)).max())
-            if eps and linf > int(eps.group(1)):
-                raise ValueError(f"{o.name}: L-inf {linf} exceeds eps {eps.group(1)}")
-        if len(srcset) < 5 or len(outset) < 5:
-            raise ValueError("five distinct sources and outputs required")
-        if len(targets) < 2 or len(attacks) < 2:
-            raise ValueError("need different target labels and different attack configurations")
-    except Exception as exc:
-        probs.append(str(exc))
-check("acceptance_gates", "Five attacked examples in images/ (re-measured: uint8 RGB, L-inf <= eps)",
+try:
+    import cv2, numpy as np
+    im = json.loads((root / "docs/acceptance/images_manifest.json").read_text(encoding="utf-8"))
+    cases = im.get("cases", [])
+    img_dir = root / "images"
+    acc = r"\d\.\d\d"
+    lab = r"[a-z]+(?:-[a-z]+)*"
+    pat_o = re.compile(rf"^{lab}_{acc}\.png$")
+    pat_a = re.compile(rf"^{lab}_{acc}_to_{lab}_{acc}_yolov8n_[a-z0-9-]+\.png$")
+    pat_r = re.compile(rf"^{lab}_{lab}_{lab}_{acc}_[a-z0-9-]+\.png$")
+    listed = set()
+    origs, targets, algos, ok_attacks, ok_repairs = set(), set(), set(), 0, 0
+    for n, c in enumerate(cases, 1):
+        o, a, r = (inside(c[k]) for k in ("original", "attacked", "repaired"))
+        for p, pat, k in ((o, pat_o, "original"), (a, pat_a, "attacked"), (r, pat_r, "repaired")):
+            if p is None or not p.is_file() or p.parent != img_dir:
+                raise ValueError(f"case {n}: {k} file missing from images/: {c[k]}")
+            if not pat.match(p.name):
+                raise ValueError(f"case {n}: {p.name} does not follow the instructor's naming format")
+            listed.add(p.name)
+        if not o.name.endswith(f"_{c['original_accuracy']:.2f}.png") or f"_to_{c['attacked_label'].replace(' ', '-')}_{c['attacked_accuracy']:.2f}_" not in a.name:
+            raise ValueError(f"case {n}: accuracies in the file names do not match the measured values")
+        x = cv2.imread(str(a), cv2.IMREAD_UNCHANGED)
+        cl = cv2.imread(str(inside(c["clean640"])), cv2.IMREAD_UNCHANGED)
+        if x is None or x.dtype != np.uint8 or x.ndim != 3 or cl is None or cl.shape != x.shape:
+            raise ValueError(f"case {n}: attacked image or its clean 640x640 parent unreadable")
+        linf = int(np.abs(x.astype(int) - cl.astype(int)).max())
+        if linf > int(c["eps"]):
+            raise ValueError(f"case {n}: L-inf {linf} exceeds eps {c['eps']}")
+        origs.add(o.name)
+        if c.get("attack_success"):
+            ok_attacks += 1; targets.add(c["target"]); algos.add(c["attack_name"])
+        if c.get("recovered"):
+            ok_repairs += 1
+    extra = sorted(p.name for p in img_dir.iterdir() if p.is_file() and p.name not in listed)
+    if extra:
+        raise ValueError(f"images/ has files outside the manifest: {', '.join(extra)}")
+    if len(origs) < 5:
+        raise ValueError(f"only {len(origs)} distinct originals (need 5)")
+    if ok_attacks < 5 or len(targets) < 5:
+        raise ValueError(f"{ok_attacks} successful attacks with {len(targets)} distinct targets (need 5 and 5)")
+    if len(algos) < 2:
+        raise ValueError("all attacks use the same algorithm")
+    if ok_repairs < 5:
+        raise ValueError(f"only {ok_repairs} repaired images recover the original label (need 5)")
+except Exception as exc:
+    probs.append(str(exc))
+check("acceptance_gates", "images/ in the instructor's format: >= 5 originals, attacks with different targets and algorithms, repairs (re-measured L-inf <= eps)",
       not probs, "; ".join(probs))
 
 # 3.3 GUI screenshots

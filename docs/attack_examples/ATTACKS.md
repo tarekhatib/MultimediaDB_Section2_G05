@@ -32,8 +32,8 @@ One-step FGSM at the largest budget did not move the motorcycle to the target, w
 
 Format rule (assignment PDF p. 1) and how the outputs meet it: `docs/acceptance/image_format.md`. Clean originals are never modified.
 
-- `images/car.jpg`
-- `images/bicycle.jpg`
-- `images/bus.jpg`
-- `images/dog.jpg`
-- `images/motorcycle.jpg`
+- `docs/attack_examples/car.jpg`
+- `docs/attack_examples/bicycle.jpg`
+- `docs/attack_examples/bus.jpg`
+- `docs/attack_examples/dog.jpg`
+- `docs/attack_examples/motorcycle.jpg`

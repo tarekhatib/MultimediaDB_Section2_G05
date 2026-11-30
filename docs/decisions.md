@@ -49,7 +49,7 @@ reference as the target guide".
   (cos 0.936 between them), so the measured difference is a few hundredths of cosine. It is
   real and repeatable but small.
 - λ = 1 was chosen so both terms are of similar size; it was not tuned.
-- The five committed deliverables in `images/` are label-only runs (made before this change) and
+- The five earlier examples in `docs/attack_examples/` are label-only runs (made before this change) and
   stay as they are. The guided run is recorded separately.
 
 ## D2. Success threshold: target is the top detection with confidence ≥ 0.5
@@ -60,7 +60,7 @@ reference as the target guide".
 label is the **highest-confidence** detection and its confidence is **≥ 0.5**. A restoration
 recovers when the original label is again the top detection with confidence ≥ 0.5.
 
-**Why 0.5** (measured values from `images/ATTACKS.md`, 2026-11-29):
+**Why 0.5** (measured values from `docs/attack_examples/ATTACKS.md`, 2026-11-29):
 - YOLOv8n reports any box above 0.25 (`detector.py` default). A target at 0.3 could be a
   marginal box next to a stronger true one. Requiring top-1 **and** at least 0.5 means the model
   prefers the false label and is more confident than not.

@@ -10,7 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKER = ROOT / "python_code" / "worker.py"
-CAR = ROOT / "images" / "car.jpg"
+CAR = ROOT / "docs" / "attack_examples" / "car.jpg"
 
 
 def run_worker(*args):
@@ -50,7 +50,7 @@ class WorkerContract(unittest.TestCase):
         self.assertFalse(out["success"])
         self.assertIn("labels", out["error"])
 
-    @unittest.skipUnless(CAR.exists(), "images/car.jpg is not in the repo")
+    @unittest.skipUnless(CAR.exists(), "docs/attack_examples/car.jpg is not in the repo")
     def test_attack_on_the_car_image_succeeds_within_the_bound(self):
         with tempfile.TemporaryDirectory() as d:
             code, out = run_worker("attack", "--input", str(CAR),
@@ -70,7 +70,7 @@ class WorkerContract(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("does not contain", out["error"])
 
-    @unittest.skipUnless(CAR.exists(), "images/car.jpg is not in the repo")
+    @unittest.skipUnless(CAR.exists(), "docs/attack_examples/car.jpg is not in the repo")
     def test_the_reference_image_guides_the_attack(self):
         """Same image, same target, two different references -> two different attacks,
         each pulled toward its own reference in the detector's feature space."""
