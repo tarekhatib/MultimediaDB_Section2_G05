@@ -73,7 +73,8 @@ public final class DashboardView implements View {
         VBox cell = new VBox(v, Ui.label(label, "ledger-label"),
                 Ui.label(note, "ledger-note"));
         cell.getStyleClass().add("ledger-cell");
-        HBox.setMargin(cell, new javafx.geometry.Insets(0, 22, 0, 0));
+        cell.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(cell, Priority.ALWAYS);
         return cell;
     }
 

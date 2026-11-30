@@ -21,8 +21,8 @@ public final class ImagePicker extends ComboBox<ImageSummary> {
         this.ctx = ctx;
         setPrefWidth(340);
         setPromptText("Choose an image…");
-        setCellFactory(lv -> new Cell());
-        setButtonCell(new Cell());
+        setCellFactory(lv -> new Cell(false));
+        setButtonCell(new Cell(true));
         setConverter(new StringConverter<>() {
             @Override
             public String toString(ImageSummary s) {
@@ -56,6 +56,12 @@ public final class ImagePicker extends ComboBox<ImageSummary> {
     }
 
     private final class Cell extends ListCell<ImageSummary> {
+        private final boolean compact;
+
+        Cell(boolean compact) {
+            this.compact = compact;
+        }
+
         @Override
         protected void updateItem(ImageSummary s, boolean empty) {
             super.updateItem(s, empty);
@@ -69,7 +75,12 @@ public final class ImagePicker extends ComboBox<ImageSummary> {
             VBox text = new VBox(1, Ui.label("#" + s.id() + "  " + (s.topLabel() == null ? "not analysed" : s.topLabel()) + conf,
                     "card-label"), Ui.label(s.image().sourceName() == null ? s.image().filePath() : s.image().sourceName(),
                     "muted", "small"));
-            HBox box = new HBox(10, thumb, text, Ui.spacer(), Ui.tags(s));
+            text.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+            HBox tags = Ui.tags(s);
+            if (compact && tags.getChildren().size() > 1) {
+                tags.getChildren().remove(0);   // the closed box keeps only the status tag, so the title is never cut
+            }
+            HBox box = new HBox(10, thumb, text, Ui.spacer(), tags);
             box.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
             setGraphic(box);
             setText(null);

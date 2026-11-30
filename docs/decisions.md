@@ -106,5 +106,5 @@ SSIM to clean 0.80–0.91). The reference-guided image #23 was **not** recovered
   image format. There is no other instructor message. No extra format rules are assumed.
 - The photos' origin and licence are not a requirement of the professor. They are not tracked and
   do not block acceptance.
-- Where this is shown: `docs/acceptance/image_format.md`; the format itself is checked by
-  `BAKSHEESH.sh` (uint8, 3-channel, L∞ ≤ ε) and by the visual item on the acceptance checklist.
+- The format (uint8, 3 channels, L∞ ≤ ε) is checked on every output by
+  `scripts/build_submission_images.py` and `scripts/verify_attack_examples.py`.

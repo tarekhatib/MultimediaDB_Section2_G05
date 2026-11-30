@@ -33,7 +33,7 @@ only as a worker process for the neural network.
 | `service` | `Workbench` (wiring, stats, environment checks), library/attack/restoration/retrieval services, `AppPaths`, `Checksums` | Tarek |
 | `database` | `DatabaseManager`, `DatabaseInitializer` (schema v2 + migration), one repository per table | Tarek |
 | `integration` | `MlWorker` interface, `PythonWorker` process client | Tarek |
-| `diagnosis` | `DiagnosisService`, `DiagnosisRule`, `Signal`, `HighFrequencyEnergy` | Tarek (rule); HF/blur values interim, see `team-audit.md` |
+| `diagnosis` | `DiagnosisService`, `DiagnosisRule`, `Signal`, `HighFrequencyEnergy` | Tarek (rule); HF/blur values interim |
 | `cbir` | `HsvHistogram`, `HsvHistogramExtractor`, `HistogramSimilarity`, `HistogramRetriever`, `HistogramDemo` | Shokor |
 | `restoration` | `FilterStep`, `Restorer`, `ImageQuality`, `RecoverySweep` | Shokor |
 | `processing` | `OpenCvSupport` (native loading, read/write) | Shokor |

@@ -122,7 +122,7 @@ def main():
                             "restored_image_id": restored_id},
         })
 
-    (REPO / "docs/acceptance/images_manifest.json").write_text(json.dumps({"model": MODEL, "cases": rows}, indent=2) + "\n")
+    (REPO / "docs/attack_examples/images_manifest.json").write_text(json.dumps({"model": MODEL, "cases": rows}, indent=2) + "\n")
     for r in rows:
         print(f"{r['original']}\n  {r['attacked']}  success={r['attack_success']}\n"
               f"  {r['repaired']}  recovered={r['recovered']}")

@@ -268,8 +268,8 @@ public final class AttackView implements View {
                                     r.path("guide").path("cos_to_reference_after").asDouble(),
                                     r.path("guide").path("ref_weight").asText(), r.path("guide").path("feature_layer").asText())
                             : (ref != null ? "#" + ref + " (not used by the worker)" : "none: label-only attack")},
-                    {"Versions", r.path("versions").toString()},
-                    {"Timestamp (UTC)", r.path("timestamp").asText()},
+                    {"Versions", versions(r.path("versions"))},
+                    {"Timestamp (UTC)", r.path("timestamp").asText().replace("T", " ").replaceFirst("\\+00:00$", "")},
             });
             VBox metrics = Ui.card(Ui.label("Results (attack #" + o.attackId() + ")", "section-title"), table,
                     Ui.row(10, Ui.button("Diagnose the poisoned image", "btn-primary",
@@ -298,5 +298,14 @@ public final class AttackView implements View {
             }
         }
         return best;
+    }
+
+    private static String versions(com.fasterxml.jackson.databind.JsonNode v) {
+        if (v == null || !v.isObject() || v.isEmpty()) {
+            return "—";
+        }
+        StringBuilder sb = new StringBuilder();
+        v.fields().forEachRemaining(e -> sb.append(sb.length() == 0 ? "" : " · ").append(e.getKey()).append(' ').append(e.getValue().asText()));
+        return sb.toString();
     }
 }

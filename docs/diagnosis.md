@@ -101,4 +101,4 @@ The specification assigns computing the high-frequency-energy and blur-stability
 (OpenCV) and the decision rule to Tarek. Shokor's `docs/restoration.md` lists those two
 measurements under "Next", so Tarek implemented `HighFrequencyEnergy` and the blur re-detection as
 interim code to keep the application end to end. Shokor should review them, or replace them with
-his own implementation behind the same `Signal` interface. See `docs/team-audit.md`.
+his own implementation behind the same `Signal` interface.

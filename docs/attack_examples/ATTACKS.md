@@ -30,7 +30,7 @@ One-step FGSM at the largest budget did not move the motorcycle to the target, w
 
 ## Source images
 
-Format rule (assignment PDF p. 1) and how the outputs meet it: `docs/acceptance/image_format.md`. Clean originals are never modified.
+Format rule (assignment PDF p. 1): lossless uint8 RGB, L∞ ≤ ε to the clean parent. Clean originals are never modified.
 
 - `docs/attack_examples/car.jpg`
 - `docs/attack_examples/bicycle.jpg`

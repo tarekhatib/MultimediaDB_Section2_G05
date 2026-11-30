@@ -77,10 +77,16 @@ public final class SettingsView implements View {
             Label mark = Ui.label(c.ok() ? "✓" : "✗", c.ok() ? "check-ok" : "check-bad");
             String text = c.detail() == null ? "" : c.detail();
             var paths = ctx.wb().paths();
-            if (text.startsWith(paths.root().toString()) && !text.equals(paths.root().toString())) {
+            String full = text;
+            if (text.equals(paths.root().toString())) {
+                java.nio.file.Path name = paths.root().getFileName();
+                text = "…/" + (name == null ? text : name.toString()) + "  (full path under Storage)";
+            } else if (text.startsWith(paths.root().toString())) {
                 text = paths.relativize(java.nio.file.Path.of(text));
             }
             Label detail = Ui.wrapped(text, "muted", "small");
+            Ui.tooltip(detail, full);
+            detail.setMinWidth(230);
             detail.setMaxWidth(420);
             Label name = Ui.label(c.name(), "metric-value");
             name.setMinWidth(Label.USE_PREF_SIZE);
